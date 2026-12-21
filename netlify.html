@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>م. محمد محمد حسني | مهندس معماري واستشاري تصميم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F4F1E7',
+                        beigeLight: '#E8DCC5',
+                        beigeNeutral: '#E4D7C7',
+                        sandLight: '#D9C9B3',
+                        marbleBeige: '#C8B79A',
+                        walnut: '#563722',
+                        oak: '#8A5E3B',
+                        terracotta: '#C88A55',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F1E7;
+            color: #563722;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        .blueprint-bg {
+            background-image:
+                linear-gradient(to right, rgba(138, 94, 59, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(138, 94, 59, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .blueprint-bg-fine {
+            background-image:
+                linear-gradient(to right, rgba(86, 55, 34, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(86, 55, 34, 0.04) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #projectModal.hidden, #uploadModal.hidden { display: none; }
+        #projectModal:not(.hidden), #uploadModal:not(.hidden) { display: flex; }
+    </style>
+</head>
+<body class="antialiased selection:bg-walnut selection:text-cream">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-b border-marbleBeige/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-walnut text-cream flex items-center justify-center rounded-sm border border-terracotta/50">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-bold text-lg text-walnut leading-tight">م. محمد محمد حسني</div>
+                    <div class="text-xs text-oak font-tajawal">معماري | استشاري تصميم</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-walnut/90">
+                <a href="#home" class="hover:text-terracotta">الرئيسية</a>
+                <a href="#about" class="hover:text-terracotta">نبذة عني</a>
+                <a href="#portfolio" class="hover:text-terracotta">معرض الأعمال</a>
+                <a href="#contact" class="hover:text-terracotta">تواصل معي</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openUploadModal()" class="bg-terracotta text-cream px-4 py-2.5 rounded-sm text-xs font-bold hover:bg-oak transition-colors">
+                    + إضافة عمل
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex bg-walnut text-cream px-4 py-2.5 rounded-sm text-xs font-bold hover:bg-oak transition-colors">
+                    اطلب تصميمك
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="pt-28 pb-16 blueprint-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-flex items-center gap-2 px-3 py-1 bg-beigeLight border border-marbleBeige rounded-sm text-xs font-semibold text-oak">
+                    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                    خبرة هندسية معمارية تتجاوز 35 عاماً
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-walnut leading-tight">
+                    هندسة معمارية تجمع بين <span class="text-oak">أصالة الخبرة</span> ودقة التنفيذ
+                </h1>
+                <p class="text-base sm:text-lg text-walnut/80 font-tajawal leading-relaxed">
+                    تصميمات سكنية، واجهات كلاسيكية-معاصرة، وتصورات داخلية فاخرة مع إمكانية رفع صور أعمالك الواقعية مباشرة.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#portfolio" class="bg-walnut text-cream px-7 py-3 rounded-sm font-semibold hover:bg-oak transition-colors">استعراض الأعمال</a>
+                    <a href="https://wa.me/201098407825" target="_blank" rel="noopener noreferrer" class="bg-cream text-walnut border border-walnut/40 px-7 py-3 rounded-sm font-semibold hover:bg-beigeLight transition-colors">واتساب مباشر</a>
+                </div>
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-marbleBeige/70 max-w-lg">
+                    <div><div class="text-2xl font-extrabold text-walnut">+35</div><div class="text-xs text-oak">سنة خبرة</div></div>
+                    <div><div class="text-2xl font-extrabold text-walnut">+150</div><div class="text-xs text-oak">مشروع منفذ</div></div>
+                    <div><div class="text-2xl font-extrabold text-terracotta">100%</div><div class="text-xs text-oak">دقة إنشائية</div></div>
+                </div>
+            </div>
+            <div class="lg:col-span-5 bg-beigeNeutral/60 border border-marbleBeige p-5 rounded-sm shadow-lg">
+                <div class="aspect-[4/3] bg-cream border border-marbleBeige flex flex-col items-center justify-center p-6 text-center space-y-3">
+                    <svg class="w-20 h-20 text-walnut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="font-bold text-walnut text-lg">م. محمد محمد حسني</p>
+                    <p class="text-xs text-oak font-tajawal">Revit • AutoCAD • Enscape • SketchUp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 bg-beigeLight/50 border-y border-marbleBeige/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-cream p-6 rounded-sm border border-marbleBeige">
+                <h3 class="font-bold text-walnut text-base mb-2">كفاءة المساقط</h3>
+                <p class="text-sm text-walnut/80 font-tajawal">توزيع مدروس للحركة والإضاءة والتهوية الطبيعية.</p>
+            </div>
+            <div class="bg-cream p-6 rounded-sm border border-marbleBeige">
+                <h3 class="font-bold text-walnut text-base mb-2">واجهات خالدة</h3>
+                <p class="text-sm text-walnut/80 font-tajawal">تناغم الرخام والخشب مع تفاصيل معمارية متقنة.</p>
+            </div>
+            <div class="bg-cream p-6 rounded-sm border border-marbleBeige">
+                <h3 class="font-bold text-walnut text-base mb-2">دقة التنفيذ</h3>
+                <p class="text-sm text-walnut/80 font-tajawal">تطابق كامل بين المخططات والمنظور النهائي.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-20 blueprint-bg-fine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold text-terracotta uppercase tracking-widest">معرض الأعمال</span>
+                <h2 class="text-3xl font-bold text-walnut mt-1">نماذج ومشاريع مختارة</h2>
+                <p class="text-xs text-oak font-tajawal mt-2">ملاحظة: الصور المرفوعة من جهازك تُحفظ محلياً في متصفحك (localStorage) ما لم تربط قاعدة بيانات خارجية.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-10" id="filterButtons">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-walnut text-cream">الكل</button>
+                <button data-filter="plans" class="filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-cream text-walnut border border-marbleBeige">مساقط أفقية</button>
+                <button data-filter="exteriors" class="filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-cream text-walnut border border-marbleBeige">واجهات خارجية</button>
+                <button data-filter="interiors" class="filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-cream text-walnut border border-marbleBeige">تصميم داخلي</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-beigeLight/60 border-t border-marbleBeige/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="space-y-4">
+                <h2 class="text-3xl font-bold text-walnut">تواصل مع م. محمد محمد حسني</h2>
+                <p class="text-sm text-walnut/80 font-tajawal">للاستشارات الهندسية وطلبات التصميم المعماري والداخلي.</p>
+                <div class="bg-cream p-4 rounded-sm border border-marbleBeige text-sm space-y-2">
+                    <div><strong>البريد:</strong> <span dir="ltr">mohandeshosny2@gmail.com</span></div>
+                    <div><strong>واتساب 1:</strong> <a href="https://wa.me/201098407825" target="_blank" rel="noopener noreferrer" class="text-terracotta font-bold" dir="ltr">+201098407825</a></div>
+                    <div><strong>واتساب 2:</strong> <a href="https://wa.me/201101995845" target="_blank" rel="noopener noreferrer" class="text-terracotta font-bold" dir="ltr">+201101995845</a></div>
+                </div>
+            </div>
+            <form id="contactForm" class="bg-cream p-6 rounded-sm border border-marbleBeige space-y-4">
+                <input type="text" required placeholder="الاسم الكامل" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                <input type="tel" required placeholder="رقم الهاتف / واتساب" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm" dir="ltr">
+                <textarea rows="3" required placeholder="تفاصيل المشروع..." class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm"></textarea>
+                <button type="submit" class="w-full bg-walnut text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak">إرسال الطلب</button>
+                <p id="formDone" class="hidden text-xs font-bold text-green-800 bg-green-100 p-2.5 rounded-sm text-center">تم استلام رسالتك بنجاح.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-walnut text-cream py-6 text-center text-xs">
+        م. محمد محمد حسني — مهندس معماري واستشاري تصميم © 2026
+    </footer>
+
+    <!-- Modal: Project Details -->
+    <div id="projectModal" class="hidden fixed inset-0 z-50 bg-walnut/80 items-center justify-center p-4">
+        <div class="bg-cream border border-marbleBeige rounded-sm max-w-2xl w-full p-6 relative space-y-4">
+            <button onclick="closeProjectModal()" class="absolute top-4 left-4 w-8 h-8 bg-walnut text-cream rounded-sm">✕</button>
+            <div id="projectModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Project -->
+    <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-walnut/80 items-center justify-center p-4">
+        <div class="bg-cream border border-marbleBeige rounded-sm max-w-lg w-full p-6 relative space-y-4">
+            <button onclick="closeUploadModal()" class="absolute top-4 left-4 w-8 h-8 bg-walnut text-cream rounded-sm">✕</button>
+            <h3 class="text-xl font-bold text-walnut">إضافة عمل معماري جديد</h3>
+            <form id="uploadForm" class="space-y-3">
+                <input type="file" id="imgFile" accept="image/*" class="w-full text-xs">
+                <input type="text" id="projTitle" required placeholder="اسم المشروع" class="w-full px-3 py-2 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                <select id="projCat" class="w-full px-3 py-2 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                    <option value="interiors">تصميم داخلي</option>
+                    <option value="exteriors">واجهات خارجية</option>
+                    <option value="plans">مساقط أفقية</option>
+                </select>
+                <input type="text" id="projDim" required placeholder="المساحة أو الموقع" class="w-full px-3 py-2 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                <textarea id="projDesc" rows="2" required placeholder="وصف مختصر" class="w-full px-3 py-2 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm"></textarea>
+                <button type="submit" class="w-full bg-terracotta text-cream py-2.5 rounded-sm font-bold text-sm hover:bg-oak">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'hosny_arch_projects_v1';
+        const defaultProjects = [
+            { id: '1', title: 'فيلا سكنية طابقين (150 م²)', category: 'plans', categoryLabel: 'مساقط أفقية', dimensions: '10 × 15 متر', desc: 'توزيع إنشائي متوازن للفراغات والتهوية.', imageUrl: '' },
+            { id: '2', title: 'واجهة ناصية كلاسيكية-معاصرة', category: 'exteriors', categoryLabel: 'واجهات خارجية', dimensions: 'واجهتان', desc: 'رخام بيج مع كاسرات شمس خشبية.', imageUrl: '' },
+            { id: '3', title: 'منظور داخلي للاستقبال والصالون', category: 'interiors', categoryLabel: 'تصميم داخلي', dimensions: '55 م²', desc: 'ألوان دافئة تجمع بين الخشب الجوزي والرخام.', imageUrl: '' }
+        ];
+
+        let projects = loadProjects();
+        let activeFilter = 'all';
+        let uploadedDataUrl = '';
+
+        function loadProjects() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                return [...saved, ...defaultProjects];
+            } catch {
+                return [...defaultProjects];
+            }
+        }
+
+        function render() {
+            const grid = document.getElementById('projectsGrid');
+            const list = activeFilter === 'all' ? projects : projects.filter(p => p.category === activeFilter);
+            grid.innerHTML = list.map(p => `
+                <article onclick="openProject('${p.id}')" class="bg-cream border border-marbleBeige rounded-sm overflow-hidden shadow-sm hover:shadow-lg cursor-pointer transition-all">
+                    <div class="aspect-[4/3] bg-beigeLight/50 flex items-center justify-center overflow-hidden">
+                        ${p.imageUrl
+                            ? `<img src="${p.imageUrl}" alt="${p.title}" class="w-full h-full object-cover">`
+                            : `<div class="text-center p-4"><div class="text-xs font-bold text-oak">${p.categoryLabel}</div><div class="text-sm font-bold text-walnut mt-1">${p.title}</div></div>`
+                        }
+                    </div>
+                    <div class="p-4">
+                        <div class="text-xs text-terracotta font-bold">${p.categoryLabel}</div>
+                        <h3 class="font-bold text-walnut text-base mt-0.5">${p.title}</h3>
+                        <p class="text-xs text-walnut/75 font-tajawal mt-1">${p.desc}</p>
+                        <div class="text-[11px] text-oak font-semibold mt-3">${p.dimensions}</div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-cream text-walnut border border-marbleBeige';
+                });
+                btn.className = 'filter-btn px-4 py-2 rounded-sm text-xs font-bold bg-walnut text-cream';
+                render();
+            });
+        });
+
+        function openProject(id) {
+            const p = projects.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('projectModalBody').innerHTML = `
+                ${p.imageUrl ? `<img src="${p.imageUrl}" class="w-full max-h-72 object-contain rounded-sm bg-beigeLight/40">` : ''}
+                <div class="text-xs text-terracotta font-bold">${p.categoryLabel}</div>
+                <h3 class="text-2xl font-bold text-walnut">${p.title}</h3>
+                <div class="text-xs text-oak font-semibold">${p.dimensions}</div>
+                <p class="text-sm text-walnut/85 font-tajawal">${p.desc}</p>
+            `;
+            document.getElementById('projectModal').classList.remove('hidden');
+        }
+        function closeProjectModal() { document.getElementById('projectModal').classList.add('hidden'); }
+        function openUploadModal() { document.getElementById('uploadModal').classList.remove('hidden'); }
+        function closeUploadModal() { document.getElementById('uploadModal').classList.add('hidden'); }
+
+        document.getElementById('imgFile').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 1000;
+                    let w = img.width, h = img.height;
+                    if (w > max || h > max) {
+                        if (w > h) { h = Math.round(h * max / w); w = max; }
+                        else { w = Math.round(w * max / h); h = max; }
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    uploadedDataUrl = c.toDataURL('image/jpeg', 0.75);
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cat = document.getElementById('projCat').value;
+            const labels = { interiors: 'تصميم داخلي', exteriors: 'واجهات خارجية', plans: 'مساقط أفقية' };
+            const item = {
+                id: String(Date.now()),
+                title: document.getElementById('projTitle').value.trim(),
+                category: cat,
+                categoryLabel: labels[cat],
+                dimensions: document.getElementById('projDim').value.trim(),
+                desc: document.getElementById('projDesc').value.trim(),
+                imageUrl: uploadedDataUrl
+            };
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            saved.unshift(item);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            projects = loadProjects();
+            uploadedDataUrl = '';
+            e.target.reset();
+            closeUploadModal();
+            render();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('formDone').classList.remove('hidden');
+            e.target.reset();
+        });
+
+        render();
+    </script>
+</body>
+</html>
