@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
@@ -39,34 +40,22 @@
             font-family: 'Cairo', sans-serif;
             overflow-x: hidden;
         }
-        /* Subtle Architectural Blueprint Grid */
         .blueprint-bg {
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(138, 94, 59, 0.06) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(138, 94, 59, 0.06) 1px, transparent 1px);
             background-size: 40px 40px;
         }
         .blueprint-bg-fine {
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(86, 55, 34, 0.04) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(86, 55, 34, 0.04) 1px, transparent 1px);
             background-size: 16px 16px;
         }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #E8DCC5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #8A5E3B;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #563722;
-        }
-        /* Fade-in Animation */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #E8DCC5; }
+        ::-webkit-scrollbar-thumb { background: #8A5E3B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #563722; }
         .fade-in-up {
             opacity: 0;
             transform: translateY(24px);
@@ -76,25 +65,13 @@
             opacity: 1;
             transform: translateY(0);
         }
-        /* Card Image Zoom */
         .project-card svg {
             transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-        .project-card:hover svg {
-            transform: scale(1.04);
-        }
-        /* Modal transition */
-        #projectModal {
-            transition: opacity 0.3s ease;
-        }
-        #projectModal.hidden {
-            display: none;
-            opacity: 0;
-        }
-        #projectModal:not(.hidden) {
-            display: flex;
-            opacity: 1;
-        }
+        .project-card:hover svg { transform: scale(1.04); }
+        #projectModal { transition: opacity 0.3s ease; }
+        #projectModal.hidden { display: none; opacity: 0; }
+        #projectModal:not(.hidden) { display: flex; opacity: 1; }
     </style>
 </head>
 <body class="antialiased selection:bg-walnut selection:text-cream">
@@ -103,7 +80,6 @@
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-marbleBeige/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logo / Name -->
                 <a href="#home" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 bg-walnut text-cream flex items-center justify-center rounded-sm border border-terracotta/50 shadow-sm group-hover:bg-oak transition-colors">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -116,7 +92,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Links -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-walnut/90">
                     <a href="#home" class="hover:text-terracotta transition-colors">الرئيسية</a>
                     <a href="#about" class="hover:text-terracotta transition-colors">نبذة عني</a>
@@ -125,7 +100,6 @@
                     <a href="#contact" class="hover:text-terracotta transition-colors">تواصل معي</a>
                 </nav>
 
-                <!-- CTA Button & Mobile Toggle -->
                 <div class="flex items-center gap-3">
                     <button id="adminToggleBtn" onclick="openAdminModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-cream text-walnut border border-marbleBeige px-3.5 py-2.5 rounded-sm text-xs font-semibold hover:bg-beigeLight transition-all shadow-sm" title="لوحة الإدارة">
                         <svg class="w-4 h-4 text-oak" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
@@ -135,14 +109,12 @@
                         <span>اطلب تصميمك</span>
                         <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
-                    <!-- Mobile menu button -->
                     <button id="mobileMenuBtn" class="md:hidden p-2 text-walnut hover:text-terracotta focus:outline-none" aria-label="القائمة">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu Dropdown -->
         <div id="mobileMenu" class="hidden md:hidden bg-beigeLight border-t border-marbleBeige px-4 py-4 space-y-3 text-sm font-medium text-walnut shadow-lg">
             <a href="#home" class="block py-2 hover:text-terracotta mobile-link">الرئيسية</a>
             <a href="#about" class="block py-2 hover:text-terracotta mobile-link">نبذة عني</a>
@@ -156,29 +128,23 @@
 
     <!-- 2. Hero Section -->
     <section id="home" class="relative min-h-screen flex items-center pt-20 blueprint-bg overflow-hidden">
-        <!-- Decorative Architectural Corner Lines -->
         <div class="absolute top-28 right-8 w-24 h-24 border-t-2 border-r-2 border-marbleBeige pointer-events-none hidden lg:block"></div>
         <div class="absolute bottom-12 left-8 w-24 h-24 border-b-2 border-l-2 border-marbleBeige pointer-events-none hidden lg:block"></div>
-        
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Text Content -->
                 <div class="lg:col-span-7 space-y-7 fade-in-up visible">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-beigeLight/80 border border-marbleBeige rounded-sm text-xs font-semibold text-oak tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-terracotta"></span>
                         خبرة هندسية معمارية تتجاوز العقود
                     </div>
-                    
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-walnut leading-[1.2] tracking-tight">
                         هندسة معمارية تجمع بين <span class="text-oak relative inline-block">أصالة الخبرة
                             <svg class="absolute -bottom-2 left-0 w-full h-2.5 text-terracotta/50" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="3" fill="none"/></svg>
                         </span> ودقة المستقبل
                     </h1>
-                    
                     <p class="text-base sm:text-lg text-walnut/80 font-tajawal leading-relaxed max-w-2xl">
                         تصميمات سكنية، واجهات كلاسيكية-معاصرة، وتصورات داخلية فاخرة تجمع بين الجمال الخالد والمنطق الإنشائي الدقيق، محوَّلة إلى نماذج ثلاثية الأبعاد متكاملة بأحدث تقنيات الـ BIM والريندر الواقعي.
                     </p>
-                    
                     <div class="flex flex-wrap items-center gap-4 pt-2">
                         <a href="#portfolio" class="bg-walnut text-cream px-8 py-3.5 rounded-sm font-semibold hover:bg-oak transition-all shadow-md hover:shadow-lg flex items-center gap-2">
                             استعراض الأعمال الهندسية
@@ -188,8 +154,6 @@
                             تواصل للاستشارة
                         </a>
                     </div>
-
-                    <!-- Quick Stats -->
                     <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-marbleBeige/70 max-w-xl">
                         <div>
                             <div class="text-2xl sm:text-3xl font-extrabold text-walnut font-cairo">+35</div>
@@ -205,93 +169,31 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Architectural Visual Hero Illustration (SVG) -->
                 <div class="lg:col-span-5 fade-in-up visible">
                     <div class="relative bg-beigeNeutral/60 border border-marbleBeige p-4 sm:p-6 rounded-sm shadow-xl">
                         <div class="aspect-[4/5] bg-cream border border-marbleBeige/80 relative overflow-hidden flex items-center justify-center">
-                            <!-- Isometric Modern-Classic Villa SVG Illustration -->
                             <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Background Sky & Grid -->
                                 <rect width="400" height="500" fill="#F4F1E7"/>
                                 <g stroke="#D9C9B3" stroke-width="0.6" stroke-dasharray="4 4">
-                                    <line x1="0" y1="100" x2="400" y2="100"/>
-                                    <line x1="0" y1="200" x2="400" y2="200"/>
-                                    <line x1="0" y1="300" x2="400" y2="300"/>
-                                    <line x1="0" y1="400" x2="400" y2="400"/>
-                                    <line x1="100" y1="0" x2="100" y2="500"/>
-                                    <line x1="200" y1="0" x2="200" y2="500"/>
-                                    <line x1="300" y1="0" x2="300" y2="500"/>
+                                    <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/>
+                                    <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="400" x2="400" y2="400"/>
+                                    <line x1="100" y1="0" x2="100" y2="500"/><line x1="200" y1="0" x2="200" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/>
                                 </g>
-                                <!-- Sun Accent -->
                                 <circle cx="310" cy="110" r="45" fill="#E8DCC5" opacity="0.9"/>
-                                <circle cx="310" cy="110" r="30" fill="#C88A55" opacity="0.15"/>
-                                
-                                <!-- Architectural Villa Elevation -->
-                                <!-- Base Platform -->
                                 <rect x="40" y="380" width="320" height="18" fill="#563722"/>
                                 <rect x="55" y="370" width="290" height="10" fill="#C8B79A"/>
-                                
-                                <!-- Ground Floor -->
                                 <rect x="70" y="260" width="260" height="110" fill="#E8DCC5" stroke="#563722" stroke-width="1.5"/>
-                                <!-- Stone Cladding Section -->
                                 <rect x="70" y="260" width="90" height="110" fill="#D9C9B3" stroke="#563722" stroke-width="1"/>
-                                <g stroke="#8A5E3B" stroke-width="0.5" opacity="0.5">
-                                    <line x1="70" y1="280" x2="160" y2="280"/>
-                                    <line x1="70" y1="300" x2="160" y2="300"/>
-                                    <line x1="70" y1="320" x2="160" y2="320"/>
-                                    <line x1="70" y1="340" x2="160" y2="340"/>
-                                </g>
-                                <!-- Main Entrance Door -->
                                 <rect x="190" y="290" width="52" height="80" fill="#563722"/>
-                                <rect x="196" y="296" width="40" height="74" fill="#8A5E3B" stroke="#C88A55" stroke-width="1"/>
-                                <line x1="216" y1="296" x2="216" y2="370" stroke="#563722" stroke-width="1.5"/>
-                                <!-- Ground Floor Large Window -->
                                 <rect x="260" y="285" width="55" height="65" fill="#563722"/>
-                                <rect x="264" y="289" width="47" height="57" fill="#C8B79A" opacity="0.4"/>
-                                <line x1="287" y1="289" x2="287" y2="346" stroke="#563722" stroke-width="1.5"/>
-                                <!-- Ground Floor Left Window -->
                                 <rect x="92" y="285" width="46" height="55" fill="#563722"/>
-                                <rect x="96" y="289" width="38" height="47" fill="#E4D7C7" opacity="0.5"/>
-                                
-                                <!-- Mid Cornice Slab -->
                                 <rect x="55" y="248" width="290" height="14" fill="#563722"/>
-                                <rect x="60" y="244" width="280" height="4" fill="#C88A55"/>
-                                
-                                <!-- First Floor -->
                                 <rect x="85" y="140" width="230" height="104" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/>
-                                <!-- Wood Louvers Feature -->
-                                <rect x="235" y="140" width="60" height="104" fill="#E4D7C7"/>
-                                <g stroke="#8A5E3B" stroke-width="2">
-                                    <line x1="242" y1="145" x2="242" y2="240"/>
-                                    <line x1="252" y1="145" x2="252" y2="240"/>
-                                    <line x1="262" y1="145" x2="262" y2="240"/>
-                                    <line x1="272" y1="145" x2="272" y2="240"/>
-                                    <line x1="282" y1="145" x2="282" y2="240"/>
-                                </g>
-                                <!-- First Floor Balcony & Glass Rail -->
-                                <rect x="100" y="160" width="115" height="84" fill="#E8DCC5" stroke="#563722" stroke-width="1"/>
-                                <rect x="115" y="170" width="85" height="74" fill="#563722"/>
-                                <rect x="120" y="175" width="75" height="69" fill="#C8B79A" opacity="0.35"/>
-                                <line x1="157" y1="175" x2="157" y2="244" stroke="#563722" stroke-width="1.5"/>
-                                <!-- Balcony Railing -->
-                                <rect x="100" y="218" width="115" height="26" fill="#C8B79A" opacity="0.3" stroke="#563722" stroke-width="1.2"/>
-                                
-                                <!-- Roof Parapet -->
                                 <rect x="70" y="122" width="260" height="18" fill="#563722"/>
-                                <rect x="78" y="116" width="244" height="6" fill="#C8B79A"/>
-                                
-                                <!-- Architectural Dimension Lines -->
-                                <g stroke="#8A5E3B" stroke-width="0.8">
-                                    <line x1="70" y1="425" x2="330" y2="425"/>
-                                    <line x1="70" y1="418" x2="70" y2="432"/>
-                                    <line x1="330" y1="418" x2="330" y2="432"/>
-                                </g>
                                 <text x="200" y="445" font-family="Cairo" font-size="11" fill="#563722" text-anchor="middle" font-weight="600">15.00 م</text>
                                 <text x="200" y="472" font-family="Tajawal" font-size="10" fill="#8A5E3B" text-anchor="middle">ELEVATION 01 — CLASSIC CONTEMPORARY</text>
                             </svg>
                         </div>
-                        <!-- Floating Badge -->
                         <div class="absolute -bottom-4 -right-4 bg-walnut text-cream px-4 py-2.5 rounded-sm shadow-lg border border-terracotta/50">
                             <p class="text-[11px] text-beigeLight font-tajawal">نظام التصميم</p>
                             <p class="text-xs font-bold">BIM / Revit 2024</p>
@@ -306,59 +208,27 @@
     <section id="about" class="py-24 bg-beigeLight/50 border-y border-marbleBeige/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Left Column: Headline & Philosophy -->
                 <div class="lg:col-span-5 fade-in-up">
                     <span class="text-xs font-bold text-terracotta uppercase tracking-widest">نبذة عن المعماري</span>
                     <h2 class="text-3xl sm:text-4xl font-bold text-walnut mt-2 leading-tight">فلسفة تصميمية توازن بين الجمال والمنطق الإنشائي</h2>
                     <div class="w-16 h-1 bg-oak mt-5 mb-6"></div>
                     <p class="text-walnut/85 font-tajawal leading-relaxed text-base mb-5">
-                        يتمتع المهندس <strong class="text-walnut">محمد محمد حسني</strong> بخبرة طويلة وممتدة في مجال الهندسة المعمارية والتصميم السكني والتجاري. ترتكز منهجيته على دراسة أدق تفاصيل الفراغ، حركة المستخدم، وتوزيع الأعمدة الإنشائية منذ اللحظة الأولى لضمان أعلى درجات الكفاءة والأمان.
-                    </p>
-                    <p class="text-walnut/80 font-tajawal leading-relaxed text-base">
-                        يجمع أسلوبه بين دفء الكلاسيكية الهادئة ونقاء الخطوط المعاصرة، مع استخدام لوحات ألوان طبيعية فاخرة (البيج الرخامي، الخشب الجوزي، والتفاصيل الدافئة) لصناعة مبانٍ تدوم قيمتها الجمالية عبر الزمن.
+                        يتمتع المهندس <strong class="text-walnut">محمد محمد حسني</strong> بخبرة طويلة وممتدة في مجال الهندسة المعمارية والتصميم السكني والتجاري.
                     </p>
                 </div>
-
-                <!-- Right Column: Pillars & Tech Stack -->
                 <div class="lg:col-span-7 space-y-8 fade-in-up">
-                    <!-- 3 Pillars -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                         <div class="bg-cream p-6 rounded-sm border border-marbleBeige shadow-sm">
-                            <div class="w-10 h-10 bg-beigeLight text-walnut flex items-center justify-center rounded-sm mb-4">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
-                            </div>
                             <h3 class="font-bold text-walnut text-base mb-1.5">كفاءة المساقط</h3>
                             <p class="text-xs text-walnut/75 font-tajawal leading-relaxed">استغلال مثالي للمساحات مع مراعاة التهوية والإضاءة الطبيعية.</p>
                         </div>
                         <div class="bg-cream p-6 rounded-sm border border-marbleBeige shadow-sm">
-                            <div class="w-10 h-10 bg-beigeLight text-walnut flex items-center justify-center rounded-sm mb-4">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                            </div>
                             <h3 class="font-bold text-walnut text-base mb-1.5">واجهات خالدة</h3>
                             <p class="text-xs text-walnut/75 font-tajawal leading-relaxed">تناغم الخامات الفاخرة كالرخام والخشب مع فتحات ألومنيوم حديثة.</p>
                         </div>
                         <div class="bg-cream p-6 rounded-sm border border-marbleBeige shadow-sm">
-                            <div class="w-10 h-10 bg-beigeLight text-walnut flex items-center justify-center rounded-sm mb-4">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                            </div>
                             <h3 class="font-bold text-walnut text-base mb-1.5">دقة التنفيذ</h3>
                             <p class="text-xs text-walnut/75 font-tajawal leading-relaxed">تطابق كامل بين الرسومات التنفيذية والواقع الإنشائي والمعماري.</p>
-                        </div>
-                    </div>
-
-                    <!-- Technical Stack -->
-                    <div class="bg-cream p-6 sm:p-8 rounded-sm border border-marbleBeige shadow-sm">
-                        <h3 class="font-bold text-walnut text-lg mb-4 flex items-center gap-2">
-                            <span class="w-2 h-2 bg-terracotta rounded-full"></span>
-                            الأدوات والتقنيات الهندسية المستخدمة
-                        </h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">Revit 2024</span>
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">AutoCAD</span>
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">Enscape</span>
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">SketchUp</span>
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">Speckle BIM</span>
-                            <span class="px-4 py-2 bg-beigeNeutral text-walnut border border-marbleBeige rounded-sm text-sm font-semibold hover:bg-terracotta hover:text-cream hover:border-terracotta transition-colors cursor-default">AI Visualization</span>
                         </div>
                     </div>
                 </div>
@@ -369,20 +239,17 @@
     <!-- 4. Interactive Portfolio Gallery -->
     <section id="portfolio" class="py-24 blueprint-bg-fine">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
             <div class="text-center max-w-2xl mx-auto mb-8 fade-in-up">
                 <span class="text-xs font-bold text-terracotta uppercase tracking-widest">معرض الأعمال</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-walnut mt-2">نماذج مختارة من المشاريع الهندسية</h2>
                 <p class="text-walnut/80 font-tajawal mt-3">اضغط على أي مشروع لاستعراض التفاصيل الكاملة، اللقطات الواقعية، ولوحة الألوان والخامات.</p>
-                
-                <!-- Admin Toolbar (Visible only when signed in as Admin) -->
+
                 <div id="adminToolbar" class="hidden flex-wrap items-center justify-center gap-3 mt-6 p-3 bg-beigeLight/80 border border-terracotta/50 rounded-sm shadow-sm">
                     <span class="text-xs font-bold text-walnut flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-green-600"></span>
                         وضع الإدارة نشط (متصل بالسحابة)
                     </span>
                     <button onclick="openUploadModal()" class="inline-flex items-center gap-2 bg-terracotta text-cream px-5 py-2 rounded-sm text-xs font-bold hover:bg-oak transition-all shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         <span>+ إضافة عمل جديد</span>
                     </button>
                     <button onclick="handleAdminSignOut()" class="inline-flex items-center gap-1.5 bg-cream text-walnut border border-marbleBeige px-4 py-2 rounded-sm text-xs font-semibold hover:bg-sandLight transition-all">
@@ -391,357 +258,151 @@
                 </div>
             </div>
 
-            <!-- Filter Buttons -->
             <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in-up" id="filterButtons">
-                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-walnut text-cream border border-walnut">
-                    الكل
-                </button>
-                <button data-filter="plans" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">
-                    مساقط أفقية (CAD/BIM)
-                </button>
-                <button data-filter="exteriors" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">
-                    واجهات خارجية
-                </button>
-                <button data-filter="interiors" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">
-                    تصميم داخلي
-                </button>
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-walnut text-cream border border-walnut">الكل</button>
+                <button data-filter="plans" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">مساقط أفقية (CAD/BIM)</button>
+                <button data-filter="exteriors" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">واجهات خارجية</button>
+                <button data-filter="interiors" class="filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold transition-all bg-cream text-walnut border border-marbleBeige hover:border-oak">تصميم داخلي</button>
             </div>
 
-            <!-- Projects Grid -->
             <div id="projectsLoading" class="hidden text-center py-12">
                 <div class="inline-block w-8 h-8 border-2 border-walnut border-t-terracotta rounded-full animate-spin"></div>
                 <p class="text-sm text-oak font-tajawal mt-3">جاري تحميل الأعمال من السحابة...</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
-                <!-- Cards will be dynamically rendered via JS -->
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid"></div>
         </div>
     </section>
 
-    <!-- 5. Methodology & Workflow Section -->
+    <!-- 5. Methodology -->
     <section id="methodology" class="py-24 bg-beigeLight/60 border-y border-marbleBeige/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 fade-in-up">
                 <span class="text-xs font-bold text-terracotta uppercase tracking-widest">كيف نعمل</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-walnut mt-2">منهجية العمل الهندسي</h2>
-                <p class="text-walnut/80 font-tajawal mt-3">رحلة تصميم متكاملة تضمن لك الدقة والوضوح من الفكرة الأولى وحتى الريندر النهائي.</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-                <!-- Step 1 -->
-                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm relative group hover:border-terracotta transition-colors fade-in-up">
-                    <span class="text-4xl font-extrabold text-marbleBeige/60 group-hover:text-terracotta/40 transition-colors font-cairo">01</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm">
+                    <span class="text-4xl font-extrabold text-marbleBeige/60">01</span>
                     <h3 class="font-bold text-walnut text-lg mt-3 mb-2">الدراسة والمسقط الأفقي 2D</h3>
-                    <p class="text-sm text-walnut/80 font-tajawal leading-relaxed">
-                        تحليل أبعاد الأرض، متطلبات الأسرة أو المشروع، وإعداد مساقط أفقية متوازنة وظيفياً.
-                    </p>
+                    <p class="text-sm text-walnut/80 font-tajawal">تحليل الأبعاد وإعداد مساقط أفقية متوازنة وظيفياً.</p>
                 </div>
-                <!-- Step 2 -->
-                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm relative group hover:border-terracotta transition-colors fade-in-up">
-                    <span class="text-4xl font-extrabold text-marbleBeige/60 group-hover:text-terracotta/40 transition-colors font-cairo">02</span>
+                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm">
+                    <span class="text-4xl font-extrabold text-marbleBeige/60">02</span>
                     <h3 class="font-bold text-walnut text-lg mt-3 mb-2">التوزيع الإنشائي ونمذجة BIM</h3>
-                    <p class="text-sm text-walnut/80 font-tajawal leading-relaxed">
-                        توزيع الأعمدة والمحاور الإنشائية بدقة وتحويل الرسومات إلى نموذج Revit 2024 متكامل.
-                    </p>
+                    <p class="text-sm text-walnut/80 font-tajawal">توزيع الأعمدة والمحاور وتحويل الرسومات إلى Revit 2024.</p>
                 </div>
-                <!-- Step 3 -->
-                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm relative group hover:border-terracotta transition-colors fade-in-up">
-                    <span class="text-4xl font-extrabold text-marbleBeige/60 group-hover:text-terracotta/40 transition-colors font-cairo">03</span>
+                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm">
+                    <span class="text-4xl font-extrabold text-marbleBeige/60">03</span>
                     <h3 class="font-bold text-walnut text-lg mt-3 mb-2">التصميم الخارجي والداخلي</h3>
-                    <p class="text-sm text-walnut/80 font-tajawal leading-relaxed">
-                        صياغة الواجهات وتوزيع الأثاث مع اختيار لوحة ألوان وخامات طبيعية متناغمة وفاخرة.
-                    </p>
+                    <p class="text-sm text-walnut/80 font-tajawal">صياغة الواجهات واختيار لوحة ألوان وخامات طبيعية.</p>
                 </div>
-                <!-- Step 4 -->
-                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm relative group hover:border-terracotta transition-colors fade-in-up">
-                    <span class="text-4xl font-extrabold text-marbleBeige/60 group-hover:text-terracotta/40 transition-colors font-cairo">04</span>
+                <div class="bg-cream p-7 rounded-sm border border-marbleBeige shadow-sm">
+                    <span class="text-4xl font-extrabold text-marbleBeige/60">04</span>
                     <h3 class="font-bold text-walnut text-lg mt-3 mb-2">الإخراج النهائي والريندر الواقعي</h3>
-                    <p class="text-sm text-walnut/80 font-tajawal leading-relaxed">
-                        إنتاج لقطات واقعية عالية الدقة باستخدام Enscape ودراسات إضاءة ليلية ونهارية شاملة.
-                    </p>
+                    <p class="text-sm text-walnut/80 font-tajawal">إنتاج لقطات واقعية عالية الدقة باستخدام Enscape.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. Contact Section -->
+    <!-- 6. Contact -->
     <section id="contact" class="py-24 blueprint-bg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Contact Info -->
-                <div class="lg:col-span-5 space-y-6 fade-in-up">
-                    <span class="text-xs font-bold text-terracotta uppercase tracking-widest">تواصل معي</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-walnut leading-tight">هل لديك مشروع معماري قادم؟</h2>
-                    <p class="text-walnut/80 font-tajawal leading-relaxed">
-                        يسعدني مناقشة تفاصيل مشروعك وتقديم استشارة هندسية مبدئية لتحويل فكرتك إلى تصميم معماري استثنائي.
-                    </p>
-
-                    <div class="space-y-4 pt-4">
-                        <div class="flex items-center gap-4 bg-cream p-4 rounded-sm border border-marbleBeige">
-                            <div class="w-11 h-11 bg-walnut text-cream flex items-center justify-center rounded-sm shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs text-oak font-tajawal">البريد الإلكتروني</p>
-                                <p class="font-semibold text-walnut text-sm" dir="ltr">mohandeshosny2@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 bg-cream p-4 rounded-sm border border-marbleBeige">
-                            <div class="w-11 h-11 bg-walnut text-cream flex items-center justify-center rounded-sm shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs text-oak font-tajawal">الهاتف / واتساب</p>
-                                <p class="font-semibold text-walnut text-sm" dir="ltr">+201098407825</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 bg-cream p-4 rounded-sm border border-marbleBeige">
-                            <div class="w-11 h-11 bg-walnut text-cream flex items-center justify-center rounded-sm shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs text-oak font-tajawal">الهاتف / واتساب</p>
-                                <a href="https://wa.me/201098407825" target="_blank" rel="noopener noreferrer" class="font-semibold text-walnut hover:text-terracotta transition-colors text-sm" dir="ltr">+201098407825</a>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 bg-cream p-4 rounded-sm border border-marbleBeige">
-                            <div class="w-11 h-11 bg-walnut text-cream flex items-center justify-center rounded-sm shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs text-oak font-tajawal">واتساب إضافي</p>
-                                <a href="https://wa.me/201101995845" target="_blank" rel="noopener noreferrer" class="font-semibold text-walnut hover:text-terracotta transition-colors text-sm" dir="ltr">+201101995845</a>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 bg-cream p-4 rounded-sm border border-marbleBeige">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs text-oak font-tajawal">الموقع</p>
-                                <p class="font-semibold text-walnut text-sm">مصر — متاح للاستشارات عن بُعد</p>
-                            </div>
-                        </div>
-                    </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-walnut">تواصل معي</h2>
+                <div class="bg-cream p-4 rounded-sm border border-marbleBeige text-sm space-y-2">
+                    <div><strong>البريد:</strong> <span dir="ltr">mohandeshosny2@gmail.com</span></div>
+                    <div><strong>واتساب 1:</strong> <a href="https://wa.me/201098407825" target="_blank" rel="noopener noreferrer" class="text-terracotta font-bold" dir="ltr">+201098407825</a></div>
+                    <div><strong>واتساب 2:</strong> <a href="https://wa.me/201101995845" target="_blank" rel="noopener noreferrer" class="text-terracotta font-bold" dir="ltr">+201101995845</a></div>
                 </div>
-
-                <!-- Contact Form -->
-                <div class="lg:col-span-7 fade-in-up">
-                    <form id="contactForm" class="bg-cream p-6 sm:p-8 rounded-sm border border-marbleBeige shadow-lg space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="contactName" class="block text-sm font-semibold text-walnut mb-1.5">الاسم الكامل *</label>
-                                <input type="text" id="contactName" required placeholder="أدخل اسمك" class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal">
-                            </div>
-                            <div>
-                                <label for="contactPhone" class="block text-sm font-semibold text-walnut mb-1.5">رقم الهاتف / واتساب *</label>
-                                <input type="tel" id="contactPhone" required placeholder="+20 10..." class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal" dir="ltr">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="contactEmail" class="block text-sm font-semibold text-walnut mb-1.5">البريد الإلكتروني</label>
-                            <input type="email" id="contactEmail" placeholder="name@example.com" class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal" dir="ltr">
-                        </div>
-                        <div>
-                            <label for="contactType" class="block text-sm font-semibold text-walnut mb-1.5">نوع الخدمة المطلوبة</label>
-                            <select id="contactType" class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal">
-                                <option>تصميم معماري متكامل (مساقط + واجهات)</option>
-                                <option>تصميم داخلي وديكور</option>
-                                <option>واجهات خارجية كلاسيكية / معاصرة</option>
-                                <option>استشارة هندسية ومراجعة مخططات</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="contactMessage" class="block text-sm font-semibold text-walnut mb-1.5">تفاصيل المشروع *</label>
-                            <textarea id="contactMessage" rows="4" required placeholder="اذكر مساحة الأرض أو الوحدة، الموقع، وأهم المتطلبات..." class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal"></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-walnut text-cream py-3.5 rounded-sm font-bold text-sm hover:bg-oak transition-all shadow-md">
-                            إرسال طلب الاستشارة
-                        </button>
-                        <div id="formSuccess" class="hidden p-4 bg-green-100 text-green-800 border border-green-300 rounded-sm text-sm font-semibold text-center">
-                            شكراً لتواصلك! تم استلام رسالتك بنجاح وسيتواصل معك م. محمد محمد حسني قريباً.
-                        </div>
-                    </form>
-                </div>
+            </div>
+            <div class="lg:col-span-7">
+                <form id="contactForm" class="bg-cream p-6 sm:p-8 rounded-sm border border-marbleBeige shadow-lg space-y-4">
+                    <input type="text" id="contactName" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                    <input type="tel" id="contactPhone" required placeholder="رقم الهاتف / واتساب" class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm" dir="ltr">
+                    <textarea id="contactMessage" rows="4" required placeholder="تفاصيل المشروع..." class="w-full px-4 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm"></textarea>
+                    <button type="submit" class="w-full bg-walnut text-cream py-3.5 rounded-sm font-bold text-sm hover:bg-oak">إرسال طلب الاستشارة</button>
+                    <div id="formSuccess" class="hidden p-4 bg-green-100 text-green-800 border border-green-300 rounded-sm text-sm font-semibold text-center">تم استلام رسالتك بنجاح.</div>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- 7. Footer -->
-    <footer class="bg-walnut text-cream py-10 border-t border-terracotta/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
-            <div>
-                <p class="font-bold text-base">م. محمد محمد حسني — مهندس معماري واستشاري تصميم</p>
-                <p class="text-xs text-beigeLight/80 font-tajawal mt-1">جميع الحقوق محفوظة © 2026</p>
-            </div>
-            <div class="flex items-center gap-6 text-xs text-beigeLight">
-                <a href="#home" class="hover:text-terracotta transition-colors">الرئيسية</a>
-                <a href="#portfolio" class="hover:text-terracotta transition-colors">الأعمال</a>
-                <a href="#contact" class="hover:text-terracotta transition-colors">تواصل معي</a>
-            </div>
-        </div>
+    <footer class="bg-walnut text-cream py-8 text-center text-xs">
+        م. محمد محمد حسني — مهندس معماري واستشاري تصميم © 2026
     </footer>
 
-    <!-- Project Details Lightbox Modal -->
+    <!-- Modals -->
     <div id="projectModal" class="hidden fixed inset-0 z-50 bg-walnut/80 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-cream border border-marbleBeige rounded-sm max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <button id="closeModalBtn" class="absolute top-4 left-4 z-10 w-9 h-9 bg-walnut text-cream hover:bg-terracotta rounded-sm flex items-center justify-center transition-colors shadow-md" aria-label="إغلاق">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
+            <button id="closeModalBtn" class="absolute top-4 left-4 z-10 w-9 h-9 bg-walnut text-cream hover:bg-terracotta rounded-sm flex items-center justify-center">✕</button>
             <div id="modalContent" class="grid grid-cols-1 md:grid-cols-12"></div>
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
     <div id="adminModal" class="hidden fixed inset-0 z-50 bg-walnut/80 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-cream border border-marbleBeige rounded-sm max-w-md w-full shadow-2xl relative p-6 sm:p-8">
-            <button onclick="closeAdminModal()" class="absolute top-4 left-4 w-8 h-8 bg-walnut text-cream hover:bg-terracotta rounded-sm flex items-center justify-center transition-colors" aria-label="إغلاق">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="mb-6">
-                <span class="text-xs font-bold text-terracotta uppercase tracking-wider">صلاحيات المالك</span>
-                <h3 class="text-2xl font-bold text-walnut mt-1">لوحة إدارة الأعمال</h3>
-                <p class="text-xs text-walnut/75 font-tajawal mt-1">سجّل الدخول لإضافة أو حذف صور المشاريع الحقيقية على السحابة لتظهر لجميع الزوار.</p>
-            </div>
-
+            <button onclick="closeAdminModal()" class="absolute top-4 left-4 w-8 h-8 bg-walnut text-cream rounded-sm">✕</button>
+            <h3 class="text-2xl font-bold text-walnut mb-4">لوحة إدارة الأعمال</h3>
             <div id="adminSignedInView" class="hidden space-y-4">
-                <div class="p-4 bg-beigeLight/60 border border-marbleBeige rounded-sm text-xs space-y-1">
+                <div class="p-4 bg-beigeLight/60 border border-marbleBeige rounded-sm text-xs">
                     <p class="font-bold text-walnut">تم تسجيل الدخول بنجاح</p>
                     <p id="adminUserEmail" class="text-oak font-mono" dir="ltr"></p>
                 </div>
-                <button onclick="closeAdminModal(); openUploadModal();" class="w-full bg-terracotta text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak transition-colors shadow-sm">
-                    + إضافة عمل معماري جديد
-                </button>
-                <button onclick="handleAdminSignOut()" class="w-full bg-cream text-walnut border border-marbleBeige py-2.5 rounded-sm font-semibold text-sm hover:bg-beigeLight transition-colors">
-                    تسجيل الخروج
-                </button>
+                <button onclick="closeAdminModal(); openUploadModal();" class="w-full bg-terracotta text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak">+ إضافة عمل معماري جديد</button>
+                <button onclick="handleAdminSignOut()" class="w-full bg-cream text-walnut border border-marbleBeige py-2.5 rounded-sm font-semibold text-sm hover:bg-beigeLight">تسجيل الخروج</button>
             </div>
-
             <form id="adminLoginForm" class="space-y-4">
-                <div>
-                    <label for="adminEmail" class="block text-sm font-semibold text-walnut mb-1">البريد الإلكتروني</label>
-                    <input type="email" id="adminEmail" required placeholder="admin@example.com" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal" dir="ltr">
-                </div>
-                <div>
-                    <label for="adminPassword" class="block text-sm font-semibold text-walnut mb-1">كلمة المرور</label>
-                    <input type="password" id="adminPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal" dir="ltr">
-                </div>
+                <input type="email" id="adminEmail" required placeholder="admin@example.com" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm" dir="ltr">
+                <input type="password" id="adminPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm" dir="ltr">
                 <div id="adminAuthError" class="hidden p-3 bg-red-100 text-red-800 border border-red-300 rounded-sm text-xs font-semibold"></div>
-                <button type="submit" id="adminLoginSubmit" class="w-full bg-walnut text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak transition-colors shadow-md">
-                    تسجيل الدخول بالبريد الإلكتروني
-                </button>
-                <div class="relative flex py-1 items-center">
-                    <div class="flex-grow border-t border-marbleBeige"></div>
-                    <span class="flex-shrink mx-3 text-xs text-oak">أو</span>
-                    <div class="flex-grow border-t border-marbleBeige"></div>
-                </div>
-                <button type="button" onclick="handleGoogleSignIn()" class="w-full bg-cream text-walnut border border-marbleBeige py-2.5 rounded-sm font-semibold text-sm hover:bg-beigeLight transition-colors flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#563722" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
-                    الدخول بحساب Google
-                </button>
+                <button type="submit" id="adminLoginSubmit" class="w-full bg-walnut text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak">تسجيل الدخول بالبريد الإلكتروني</button>
+                <button type="button" onclick="handleGoogleSignIn()" class="w-full bg-cream text-walnut border border-marbleBeige py-2.5 rounded-sm font-semibold text-sm hover:bg-beigeLight">الدخول بحساب Google</button>
             </form>
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal (No browser confirm()) -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-walnut/80 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-cream border border-marbleBeige rounded-sm max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
-            <div class="w-12 h-12 mx-auto bg-red-100 text-red-700 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </div>
             <h4 class="font-bold text-walnut text-lg">تأكيد حذف المشروع</h4>
-            <p class="text-xs text-walnut/80 font-tajawal">هل أنت متأكد من رغبتك في حذف هذا العمل نهائياً من السحابة؟</p>
-            <div class="flex items-center gap-3 pt-2">
-                <button id="confirmDeleteBtn" class="flex-1 bg-red-700 text-cream py-2.5 rounded-sm text-sm font-bold hover:bg-red-800 transition-colors">نعم، احذف</button>
-                <button onclick="closeDeleteModal()" class="flex-1 bg-beigeLight text-walnut border border-marbleBeige py-2.5 rounded-sm text-sm font-semibold hover:bg-sandLight transition-colors">إلغاء</button>
+            <p class="text-xs text-walnut/80 font-tajawal">هل أنت متأكد من حذف هذا العمل من السحابة؟</p>
+            <div class="flex items-center gap-3">
+                <button id="confirmDeleteBtn" class="flex-1 bg-red-700 text-cream py-2.5 rounded-sm text-sm font-bold">نعم، احذف</button>
+                <button onclick="closeDeleteModal()" class="flex-1 bg-beigeLight text-walnut border border-marbleBeige py-2.5 rounded-sm text-sm font-semibold">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-6 left-6 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Upload New Project Modal -->
     <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-walnut/80 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-cream border border-marbleBeige rounded-sm max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
-            <button onclick="closeUploadModal()" class="absolute top-4 left-4 w-9 h-9 bg-walnut text-cream hover:bg-terracotta rounded-sm flex items-center justify-center transition-colors" aria-label="إغلاق">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="mb-6">
-                <span class="text-xs font-bold text-terracotta uppercase tracking-wider">إدارة المعرض</span>
-                <h3 class="text-2xl font-bold text-walnut mt-1">إضافة عمل معماري جديد</h3>
-                <p class="text-xs text-walnut/75 font-tajawal mt-1">ارفع صورة حقيقية من جهازك أو الصق رابط صورة لعرضها مباشرة في معرض أعمالك.</p>
-            </div>
-
-            <form id="uploadProjectForm" class="space-y-5">
-                <!-- Drag & Drop Upload Zone -->
-                <div>
-                    <label class="block text-sm font-semibold text-walnut mb-2">صورة المشروع (JPG, PNG, WebP)</label>
-                    <div id="dropZone" class="border-2 border-dashed border-marbleBeige hover:border-terracotta bg-beigeLight/40 rounded-sm p-6 text-center cursor-pointer transition-all relative">
-                        <input type="file" id="projectImageFile" accept="image/jpeg,image/png,image/webp" class="hidden">
-                        <div id="uploadPlaceholder" class="space-y-2">
-                            <div class="w-12 h-12 mx-auto bg-cream border border-marbleBeige rounded-full flex items-center justify-center text-oak">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <p class="text-sm font-semibold text-walnut">اسحب الصورة وأفلتها هنا، أو <span class="text-terracotta underline">اضغط للاختيار</span></p>
-                            <p class="text-xs text-walnut/60 font-tajawal">يفضل أن لا يتجاوز حجم الصورة 2 ميجابايت لضمان سرعة التصفح</p>
-                        </div>
-                        <div id="imagePreviewContainer" class="hidden relative">
-                            <img id="imagePreview" src="" alt="معاينة الصورة" class="max-h-56 mx-auto rounded-sm border border-marbleBeige shadow-sm object-contain">
-                            <button type="button" onclick="clearUploadedImage(event)" class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:text-red-900 bg-red-50 px-3 py-1 rounded-sm border border-red-200">
-                                إزالة الصورة واختيار أخرى
-                            </button>
-                        </div>
+            <button onclick="closeUploadModal()" class="absolute top-4 left-4 w-9 h-9 bg-walnut text-cream rounded-sm">✕</button>
+            <h3 class="text-2xl font-bold text-walnut mb-4">إضافة عمل معماري جديد</h3>
+            <form id="uploadProjectForm" class="space-y-4">
+                <div id="dropZone" class="border-2 border-dashed border-marbleBeige bg-beigeLight/40 rounded-sm p-6 text-center cursor-pointer">
+                    <input type="file" id="projectImageFile" accept="image/jpeg,image/png,image/webp" class="hidden">
+                    <div id="uploadPlaceholder">
+                        <p class="text-sm font-semibold text-walnut">اسحب الصورة هنا أو <span class="text-terracotta underline">اضغط للاختيار</span></p>
+                    </div>
+                    <div id="imagePreviewContainer" class="hidden">
+                        <img id="imagePreview" src="" alt="معاينة" class="max-h-56 mx-auto rounded-sm">
+                        <button type="button" onclick="clearUploadedImage(event)" class="mt-3 text-xs font-semibold text-red-700 bg-red-50 px-3 py-1 rounded-sm border border-red-200">إزالة الصورة</button>
                     </div>
                 </div>
-
-                <!-- Optional Image URL -->
-                <div>
-                    <label for="projectImageUrl" class="block text-xs font-semibold text-oak mb-1">أو الصق رابط صورة مباشر (اختياري)</label>
-                    <input type="url" id="projectImageUrl" placeholder="https://example.com/my-project.jpg" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal" dir="ltr">
-                </div>
-
-                <!-- Title & Category -->
+                <input type="url" id="projectImageUrl" placeholder="أو رابط صورة مباشر (اختياري)" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm" dir="ltr">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="newProjectTitle" class="block text-sm font-semibold text-walnut mb-1">اسم المشروع *</label>
-                        <input type="text" id="newProjectTitle" required placeholder="مثال: تشطيب فيلا التجمع الخامس" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal">
-                    </div>
-                    <div>
-                        <label for="newProjectCategory" class="block text-sm font-semibold text-walnut mb-1">التصنيف *</label>
-                        <select id="newProjectCategory" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal">
-                            <option value="interiors">ديكور داخلي</option>
-                            <option value="exteriors">واجهات خارجية</option>
-                            <option value="plans">مساقط أفقية (CAD/BIM)</option>
-                        </select>
-                    </div>
+                    <input type="text" id="newProjectTitle" required placeholder="اسم المشروع *" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                    <select id="newProjectCategory" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                        <option value="interiors">ديكور داخلي</option>
+                        <option value="exteriors">واجهات خارجية</option>
+                        <option value="plans">مساقط أفقية (CAD/BIM)</option>
+                    </select>
                 </div>
-
-                <!-- Location / Year -->
-                <div>
-                    <label for="newProjectDimensions" class="block text-sm font-semibold text-walnut mb-1">السنة / الموقع أو المساحة *</label>
-                    <input type="text" id="newProjectDimensions" required placeholder="مثال: 2026 | القاهرة الجديدة - 280 م²" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal">
-                </div>
-
-                <!-- Description -->
-                <div>
-                    <label for="newProjectDesc" class="block text-sm font-semibold text-walnut mb-1">وصف المشروع *</label>
-                    <textarea id="newProjectDesc" rows="3" required placeholder="اكتب وصفاً موجزاً عن الخامات والأسلوب المعماري..." class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-walnut text-sm focus:outline-none focus:border-terracotta font-tajawal"></textarea>
-                </div>
-
-                <!-- Status / Error Message -->
+                <input type="text" id="newProjectDimensions" required placeholder="السنة / الموقع أو المساحة *" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm">
+                <textarea id="newProjectDesc" rows="3" required placeholder="وصف المشروع *" class="w-full px-3.5 py-2.5 bg-beigeLight/40 border border-marbleBeige rounded-sm text-sm"></textarea>
                 <div id="uploadMessage" class="hidden p-3 rounded-sm text-xs font-semibold"></div>
-
-                <!-- Submit -->
-                <div class="flex items-center gap-3 pt-2">
-                    <button type="submit" id="uploadSubmitBtn" class="flex-1 bg-walnut text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak transition-colors shadow-md">
-                        حفظ ونشر على السحابة
-                    </button>
-                    <button type="button" onclick="closeUploadModal()" class="px-5 py-3 bg-beigeLight text-walnut border border-marbleBeige rounded-sm font-semibold text-sm hover:bg-sandLight transition-colors">
-                        إلغاء
-                    </button>
-                </div>
+                <button type="submit" id="uploadSubmitBtn" class="w-full bg-walnut text-cream py-3 rounded-sm font-bold text-sm hover:bg-oak">حفظ ونشر على السحابة</button>
             </form>
         </div>
     </div>
@@ -749,125 +410,67 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
-            getAuth,
-            signInAnonymously,
-            signInWithCustomToken,
-            signInWithEmailAndPassword,
-            signInWithPopup,
-            GoogleAuthProvider,
-            signOut,
-            onAuthStateChanged
+            getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword,
+            signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore,
-            collection,
-            addDoc,
-            deleteDoc,
-            doc,
-            onSnapshot,
-            serverTimestamp
+            getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Initialization using environment globals
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mohamed-hosny-arch';
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : null;
+        const appId = 'mohamed-hosny-portfolio';
+        const firebaseConfig = {
+            apiKey: "AIzaSyAIFbk1H2KM9xLUIHC3477Uw-z4e6qQ_2Q",
+            authDomain: "mohamed-hosny-portfolio.firebaseapp.com",
+            projectId: "mohamed-hosny-portfolio",
+            storageBucket: "mohamed-hosny-portfolio.firebasestorage.app",
+            messagingSenderId: "717447662822",
+            appId: "1:717447662822:web:86ed46e1656d20a0f63f27",
+            measurementId: "G-PZ9X3JMYZ9"
+        };
 
-        let app, db, auth;
-        let currentUser = null;
-        let isAdminAuthenticated = false;
-        let pendingDeleteId = null;
+        let app, db, auth, currentUser = null, isAdminAuthenticated = false, pendingDeleteId = null;
 
-        // Default built-in architectural SVG sample projects
         const defaultProjects = [
             {
-                id: 'sample-1',
-                title: "فيلا سكنية طابقين (150 م²)",
-                category: "plans",
-                categoryLabel: "مساقط أفقية (CAD/BIM)",
-                dimensions: "10 × 15 متر | طابقان",
-                software: ["AutoCAD", "Revit 2024"],
-                colors: ["#F4F1E7", "#563722", "#C8B79A", "#8A5E3B"],
+                id: 'sample-1', title: "فيلا سكنية طابقين (150 م²)", category: "plans", categoryLabel: "مساقط أفقية (CAD/BIM)",
+                dimensions: "10 × 15 متر | طابقان", software: ["AutoCAD", "Revit 2024"], colors: ["#F4F1E7", "#563722", "#C8B79A", "#8A5E3B"],
                 shortDesc: "مساقط أفقية متوازنة وتوزيع إنشائي دقيق للأعمدة.",
-                fullDesc: "تصميم مسقط أفقي متكامل لفيلا سكنية بمساحة 150 متر مربع (10×15 م). يركز التوزيع على الفصل الذكي بين منطقة الاستقبال والضيوف ومنطقة المعيشة الخاصة بالأسرة، مع تحقيق أقصى استفادة من التهوية والإضاءة الطبيعية ومراعاة الشبكة الإنشائية للأعمدة بدقة تامة.",
-                isSample: true,
-                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#F4F1E7]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#F4F1E7"/><g stroke="#D9C9B3" stroke-width="0.5"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M40 0v280M80 0v280M120 0v280M160 0v280M200 0v280M240 0v280M280 0v280M320 0v280M360 0v280"/></g><rect x="60" y="40" width="280" height="190" fill="#E8DCC5" fill-opacity="0.35" stroke="#563722" stroke-width="6"/><line x1="180" y1="40" x2="180" y2="150" stroke="#563722" stroke-width="4"/><line x1="60" y1="150" x2="260" y2="150" stroke="#563722" stroke-width="4"/><line x1="260" y1="110" x2="260" y2="230" stroke="#563722" stroke-width="4"/><line x1="180" y1="110" x2="340" y2="110" stroke="#563722" stroke-width="4"/><g fill="#563722"><rect x="55" y="35" width="12" height="12"/><rect x="174" y="35" width="12" height="12"/><rect x="333" y="35" width="12" height="12"/><rect x="55" y="144" width="12" height="12"/><rect x="174" y="144" width="12" height="12"/><rect x="333" y="144" width="12" height="12"/><rect x="55" y="223" width="12" height="12"/><rect x="254" y="223" width="12" height="12"/><rect x="333" y="223" width="12" height="12"/></g><path d="M180 120 A 25 25 0 0 1 205 145" fill="none" stroke="#C88A55" stroke-width="1.5"/><path d="M110 150 A 25 25 0 0 0 135 175" fill="none" stroke="#C88A55" stroke-width="1.5"/><text x="120" y="95" font-family="Cairo" font-size="11" fill="#563722" text-anchor="middle" font-weight="bold">صالون واستقبال</text><text x="260" y="75" font-family="Cairo" font-size="10" fill="#563722" text-anchor="middle" font-weight="bold">غرفة طعام</text><text x="155" y="195" font-family="Cairo" font-size="11" fill="#563722" text-anchor="middle" font-weight="bold">معيشة</text><text x="300" y="175" font-family="Cairo" font-size="10" fill="#563722" text-anchor="middle" font-weight="bold">مطبخ</text><text x="200" y="260" font-family="Tajawal" font-size="10" fill="#8A5E3B" text-anchor="middle">15.00 م × 10.00 م</text></svg>`
+                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#F4F1E7]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#F4F1E7"/><rect x="60" y="40" width="280" height="190" fill="#E8DCC5" fill-opacity="0.35" stroke="#563722" stroke-width="6"/><text x="200" y="145" font-family="Cairo" font-size="14" fill="#563722" text-anchor="middle" font-weight="bold">مسقط أفقي 15×10 م</text></svg>`
             },
             {
-                id: 'sample-2',
-                title: "واجهة ناصية كلاسيكية-معاصرة",
-                category: "exteriors",
-                categoryLabel: "واجهات خارجية",
-                dimensions: "واجهتان (شرقية وجنوبية)",
-                software: ["Revit 2024", "Enscape"],
-                colors: ["#E8DCC5", "#C8B79A", "#563722", "#C88A55"],
+                id: 'sample-2', title: "واجهة ناصية كلاسيكية-معاصرة", category: "exteriors", categoryLabel: "واجهات خارجية",
+                dimensions: "واجهتان", software: ["Revit 2024", "Enscape"], colors: ["#E8DCC5", "#C8B79A", "#563722", "#C88A55"],
                 shortDesc: "تناغم بين الرخام البيج وفتحات الألومنيوم الحديثة.",
-                fullDesc: "تصميم واجهة ناصية فاخرة تجمع بين فخامة الكلاسيكية الهادئة وبساطة الخطوط المعاصرة. تم توظيف كسوات الرخام البيج المصقول مع إطارات ألومنيوم باللون البرونزي الداكن، وكاسرات شمس خشبية لإضفاء عمق بصري وظلال جذابة طوال اليوم.",
-                isSample: true,
-                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E8DCC5]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#E8DCC5"/><circle cx="330" cy="60" r="35" fill="#F4F1E7" opacity="0.7"/><polygon points="80,230 220,250 220,70 80,90" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/><polygon points="220,250 330,225 330,85 220,70" fill="#D9C9B3" stroke="#563722" stroke-width="1.5"/><polygon points="70,88 220,66 340,83 220,58" fill="#563722"/><polygon points="105,115 150,110 150,155 105,160" fill="#563722"/><polygon points="165,108 205,103 205,148 165,153" fill="#563722"/><polygon points="105,175 205,165 205,220 105,212" fill="#8A5E3B" stroke="#563722" stroke-width="1.5"/><polygon points="240,105 280,110 280,160 240,155" fill="#563722"/><polygon points="240,175 310,180 310,215 240,225" fill="#563722"/><line x1="80" y1="168" x2="220" y2="155" stroke="#C88A55" stroke-width="3"/><rect x="0" y="248" width="400" height="32" fill="#563722" opacity="0.15"/></svg>`
+                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E8DCC5]" xmlns="http://www.w3.org/2000/svg"><polygon points="80,230 220,250 220,70 80,90" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/><polygon points="220,250 330,225 330,85 220,70" fill="#D9C9B3" stroke="#563722" stroke-width="1.5"/></svg>`
             },
             {
-                id: 'sample-3',
-                title: "منظور داخلي للاستقبال والصالون",
-                category: "interiors",
-                categoryLabel: "تصميم داخلي",
-                dimensions: "مساحة الصالون: 55 م²",
-                software: ["SketchUp", "Enscape", "AI Visualization"],
-                colors: ["#E4D7C7", "#563722", "#C88A55", "#C8B79A"],
+                id: 'sample-3', title: "منظور داخلي للاستقبال والصالون", category: "interiors", categoryLabel: "تصميم داخلي",
+                dimensions: "55 م²", software: ["SketchUp", "Enscape"], colors: ["#E4D7C7", "#563722", "#C88A55", "#C8B79A"],
                 shortDesc: "لوحة ألوان دافئة متناسقة (بيج، خشب جوزي، رخام مصقول).",
-                fullDesc: "تصميم داخلي لمنطقة الاستقبال الرئيسية يعتمد على الإحساس بالرحابة والهدوء. استخدام تجاليد الخشب الجوزي مع إضاءات مخفية دافئة، وأرضيات رخام بيج بعروق ناعمة، وأثاث بأقمشة كتان طبيعية بدرجات الرمال والبيج.",
-                isSample: true,
-                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E4D7C7]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#F4F1E7"/><polygon points="0,0 400,0 320,60 80,60" fill="#E8DCC5"/><polygon points="0,280 400,280 320,210 80,210" fill="#D9C9B3"/><rect x="80" y="60" width="240" height="150" fill="#E4D7C7" stroke="#C8B79A" stroke-width="1"/><g stroke="#8A5E3B" stroke-width="3"><line x1="95" y1="60" x2="95" y2="210"/><line x1="108" y1="60" x2="108" y2="210"/><line x1="121" y1="60" x2="121" y2="210"/><line x1="134" y1="60" x2="134" y2="210"/></g><path d="M220 210 L220 110 A 35 35 0 0 1 290 110 L290 210 Z" fill="#C8B79A" opacity="0.4" stroke="#C88A55" stroke-width="1.5"/><rect x="115" y="175" width="170" height="38" rx="6" fill="#563722"/><rect x="125" y="162" width="150" height="20" rx="4" fill="#8A5E3B"/><rect x="165" y="218" width="70" height="12" rx="2" fill="#C88A55"/><line x1="200" y1="0" x2="200" y2="55" stroke="#563722" stroke-width="1.5"/><ellipse cx="200" cy="58" rx="25" ry="6" fill="#C88A55" opacity="0.8"/></svg>`
+                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E4D7C7]" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="60" width="240" height="150" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/><rect x="115" y="175" width="170" height="38" rx="6" fill="#563722"/></svg>`
             }
         ];
 
-        let cloudProjects = [];
-        let projects = [...defaultProjects];
-        let currentFilter = 'all';
-        let uploadedImageDataUrl = '';
-
+        let cloudProjects = [], projects = [...defaultProjects], currentFilter = 'all', uploadedImageDataUrl = '';
         const projectsGrid = document.getElementById('projectsGrid');
         const projectsLoading = document.getElementById('projectsLoading');
-        const filterBtns = document.querySelectorAll('.filter-btn');
         const modal = document.getElementById('projectModal');
         const modalContent = document.getElementById('modalContent');
-        const closeModalBtn = document.getElementById('closeModalBtn');
 
-        // Toast Helper
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-red-800 text-cream border-red-600'
-                : 'bg-walnut text-cream border-terracotta';
-            toast.className = `pointer-events-auto px-4 py-3 rounded-sm border-r-4 shadow-xl text-xs font-semibold font-cairo transition-all duration-300 ${colors}`;
+            toast.className = `pointer-events-auto px-4 py-3 rounded-sm border-r-4 shadow-xl text-xs font-semibold ${type === 'error' ? 'bg-red-800 text-cream border-red-600' : 'bg-walnut text-cream border-terracotta'}`;
             toast.textContent = message;
             container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
         }
 
-        // Initialize Firebase safely
         async function initFirebase() {
-            if (!firebaseConfig) {
-                console.warn('Firebase config not found. Running in preview mode with sample projects.');
-                renderProjects();
-                return;
-            }
             try {
                 app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
-
-                // Sign in with custom token if available, otherwise anonymously for reading public projects
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
 
                 onAuthStateChanged(auth, (user) => {
                     currentUser = user;
@@ -876,10 +479,10 @@
                     renderProjects(currentFilter);
                 });
 
+                try { await signInAnonymously(auth); } catch (e) { console.warn(e.code); }
                 subscribeToCloudProjects();
             } catch (err) {
-                console.error('Firebase initialization error:', err);
-                showToast('تعذر الاتصال بالسحابة حالياً، يتم عرض النماذج الافتراضية.', 'error');
+                console.error(err);
                 renderProjects();
             }
         }
@@ -887,24 +490,17 @@
         function subscribeToCloudProjects() {
             if (!db) return;
             projectsLoading.classList.remove('hidden');
-            const projectsCol = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
-            onSnapshot(
-                projectsCol,
-                (snapshot) => {
-                    projectsLoading.classList.add('hidden');
-                    cloudProjects = snapshot.docs.map(d => ({ id: d.id, ...d.data(), isCloud: true }));
-                    // Sort newest first in JS memory (avoids complex Firestore query indexes)
-                    cloudProjects.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    projects = [...cloudProjects, ...defaultProjects];
-                    renderProjects(currentFilter);
-                },
-                (error) => {
-                    projectsLoading.classList.add('hidden');
-                    console.error('Firestore read error:', error);
-                    showToast('خطأ في قراءة الأعمال من السحابة.', 'error');
-                    renderProjects(currentFilter);
-                }
-            );
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
+            onSnapshot(colRef, (snapshot) => {
+                projectsLoading.classList.add('hidden');
+                cloudProjects = snapshot.docs.map(d => ({ id: d.id, ...d.data(), isCloud: true }));
+                cloudProjects.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                projects = [...cloudProjects, ...defaultProjects];
+                renderProjects(currentFilter);
+            }, () => {
+                projectsLoading.classList.add('hidden');
+                renderProjects(currentFilter);
+            });
         }
 
         function updateAdminUI() {
@@ -912,433 +508,152 @@
             const navLabel = document.getElementById('adminNavLabel');
             const signedInView = document.getElementById('adminSignedInView');
             const loginForm = document.getElementById('adminLoginForm');
-            const emailLabel = document.getElementById('adminUserEmail');
-
             if (isAdminAuthenticated && currentUser) {
-                toolbar.classList.remove('hidden');
-                toolbar.classList.add('flex');
+                toolbar.classList.remove('hidden'); toolbar.classList.add('flex');
                 navLabel.textContent = 'حساب الإدارة';
-                signedInView.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-                emailLabel.textContent = currentUser.email || 'مدير الموقع';
+                signedInView.classList.remove('hidden'); loginForm.classList.add('hidden');
+                document.getElementById('adminUserEmail').textContent = currentUser.email || 'مدير الموقع';
             } else {
-                toolbar.classList.add('hidden');
-                toolbar.classList.remove('flex');
+                toolbar.classList.add('hidden'); toolbar.classList.remove('flex');
                 navLabel.textContent = 'لوحة الإدارة';
-                signedInView.classList.add('hidden');
-                loginForm.classList.remove('hidden');
+                signedInView.classList.add('hidden'); loginForm.classList.remove('hidden');
             }
         }
 
-        // Render Projects Grid
         function renderProjects(filter = currentFilter) {
             currentFilter = filter;
             projectsGrid.innerHTML = '';
             const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
-
-            if (filtered.length === 0) {
-                projectsGrid.innerHTML = `
-                    <div class="col-span-full text-center py-12 bg-cream border border-marbleBeige rounded-sm">
-                        <p class="text-walnut/70 font-tajawal mb-3">لا توجد أعمال مضافة في هذا التصنيف حالياً.</p>
-                    </div>
-                `;
-                return;
-            }
-
             filtered.forEach(project => {
                 const card = document.createElement('article');
-                card.className = 'project-card bg-cream border border-marbleBeige rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col relative group';
+                card.className = 'project-card bg-cream border border-marbleBeige rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col relative group';
                 card.onclick = () => openModal(project);
-
                 const mediaHtml = project.imageUrl
-                    ? `<img src="${project.imageUrl}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x420/E8DCC5/563722?text=Project+Image';">`
+                    ? `<img src="${project.imageUrl}" alt="${project.title}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x420/E8DCC5/563722?text=Project';">`
                     : project.svg;
-
                 const deleteBtnHtml = (isAdminAuthenticated && project.isCloud)
-                    ? `<button type="button" onclick="window.requestDeleteProject('${project.id}', event)" title="حذف من السحابة" class="absolute top-3 left-3 z-10 w-8 h-8 bg-red-700 hover:bg-red-800 text-cream rounded-sm flex items-center justify-center shadow-md transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                       </button>`
+                    ? `<button type="button" onclick="window.requestDeleteProject('${project.id}', event)" class="absolute top-3 left-3 z-10 w-8 h-8 bg-red-700 text-cream rounded-sm flex items-center justify-center shadow-md">🗑</button>`
                     : '';
-
                 card.innerHTML = `
                     <div class="relative aspect-[10/7] overflow-hidden border-b border-marbleBeige/60 bg-beigeLight/40">
-                        ${mediaHtml}
-                        ${deleteBtnHtml}
-                        <span class="absolute top-3 right-3 bg-walnut/90 text-cream text-[11px] font-semibold px-3 py-1 rounded-sm backdrop-blur-sm">
-                            ${project.categoryLabel}
-                        </span>
+                        ${mediaHtml}${deleteBtnHtml}
+                        <span class="absolute top-3 right-3 bg-walnut/90 text-cream text-[11px] font-semibold px-3 py-1 rounded-sm">${project.categoryLabel}</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-bold text-walnut text-lg mb-1.5">${project.title}</h3>
-                            <p class="text-sm text-walnut/75 font-tajawal leading-relaxed line-clamp-2">${project.shortDesc || project.fullDesc}</p>
+                            <p class="text-sm text-walnut/75 font-tajawal line-clamp-2">${project.shortDesc || project.fullDesc || ''}</p>
                         </div>
                         <div class="flex items-center justify-between mt-5 pt-4 border-t border-marbleBeige/50 text-xs">
                             <span class="text-oak font-semibold">${project.dimensions}</span>
-                            <span class="text-terracotta font-bold flex items-center gap-1">
-                                التفاصيل
-                                <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            </span>
+                            <span class="text-terracotta font-bold">التفاصيل ←</span>
                         </div>
-                    </div>
-                `;
+                    </div>`;
                 projectsGrid.appendChild(card);
             });
         }
 
-        // Admin Auth Actions
-        window.openAdminModal = function () {
-            const m = document.getElementById('adminModal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        };
-        window.closeAdminModal = function () {
-            const m = document.getElementById('adminModal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-            document.body.style.overflow = '';
-        };
-        document.getElementById('adminModal').addEventListener('click', (e) => {
-            if (e.target.id === 'adminModal') window.closeAdminModal();
-        });
-
+        window.openAdminModal = () => { document.getElementById('adminModal').classList.remove('hidden'); document.getElementById('adminModal').classList.add('flex'); };
+        window.closeAdminModal = () => { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); };
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('adminEmail').value.trim();
-            const password = document.getElementById('adminPassword').value;
-            const errBox = document.getElementById('adminAuthError');
-            const submitBtn = document.getElementById('adminLoginSubmit');
-
-            errBox.classList.add('hidden');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'جاري التحقق...';
-
             try {
-                await signInWithEmailAndPassword(auth, email, password);
-                showToast('مرحباً بك! تم تسجيل الدخول للوحة الإدارة.');
-                window.closeAdminModal();
-            } catch (err) {
-                errBox.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعّل في نظام المصادقة.';
-                errBox.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'تسجيل الدخول بالبريد الإلكتروني';
+                await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value.trim(), document.getElementById('adminPassword').value);
+                showToast('تم تسجيل الدخول بنجاح.'); window.closeAdminModal();
+            } catch {
+                const err = document.getElementById('adminAuthError');
+                err.textContent = 'بيانات الدخول غير صحيحة.'; err.classList.remove('hidden');
             }
         });
+        window.handleGoogleSignIn = async () => {
+            try { await signInWithPopup(auth, new GoogleAuthProvider()); showToast('تم الدخول بحساب Google.'); window.closeAdminModal(); }
+            catch { const err = document.getElementById('adminAuthError'); err.textContent = 'تعذر الدخول بحساب Google.'; err.classList.remove('hidden'); }
+        };
+        window.handleAdminSignOut = async () => { await signOut(auth); await signInAnonymously(auth); showToast('تم تسجيل الخروج.'); window.closeAdminModal(); };
 
-        window.handleGoogleSignIn = async function () {
-            const errBox = document.getElementById('adminAuthError');
-            errBox.classList.add('hidden');
-            try {
-                const provider = new GoogleAuthProvider();
-                await signInWithPopup(auth, provider);
-                showToast('تم تسجيل الدخول بحساب Google بنجاح.');
-                window.closeAdminModal();
-            } catch (err) {
-                errBox.textContent = 'تعذر تسجيل الدخول بحساب Google في هذه النافذة.';
-                errBox.classList.remove('hidden');
-            }
-        };
-
-        window.handleAdminSignOut = async function () {
-            try {
-                await signOut(auth);
-                await signInAnonymously(auth);
-                showToast('تم تسجيل الخروج بنجاح.');
-                window.closeAdminModal();
-            } catch (err) {
-                showToast('حدث خطأ أثناء تسجيل الخروج.', 'error');
-            }
-        };
-
-        // Delete Project Modal Flow
-        window.requestDeleteProject = function (docId, event) {
-            event.stopPropagation();
-            pendingDeleteId = docId;
-            const dm = document.getElementById('deleteConfirmModal');
-            dm.classList.remove('hidden');
-            dm.classList.add('flex');
-        };
-        window.closeDeleteModal = function () {
-            pendingDeleteId = null;
-            const dm = document.getElementById('deleteConfirmModal');
-            dm.classList.add('hidden');
-            dm.classList.remove('flex');
-        };
+        window.requestDeleteProject = (docId, event) => { event.stopPropagation(); pendingDeleteId = docId; document.getElementById('deleteConfirmModal').classList.remove('hidden'); document.getElementById('deleteConfirmModal').classList.add('flex'); };
+        window.closeDeleteModal = () => { pendingDeleteId = null; document.getElementById('deleteConfirmModal').classList.add('hidden'); document.getElementById('deleteConfirmModal').classList.remove('flex'); };
         document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-            if (!pendingDeleteId || !db || !currentUser) return;
-            try {
-                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', pendingDeleteId));
-                showToast('تم حذف المشروع من السحابة بنجاح.');
-            } catch (err) {
-                showToast('تعذر حذف المشروع. تحقق من صلاحيات الإدارة.', 'error');
-            } finally {
-                window.closeDeleteModal();
-            }
+            if (!pendingDeleteId || !db) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', pendingDeleteId));
+            showToast('تم الحذف من السحابة.'); window.closeDeleteModal();
         });
 
-        // Upload Modal & Image Compression (keeps images fast and under Firestore 1MB limit)
         const uploadModal = document.getElementById('uploadModal');
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('projectImageFile');
-        const imagePreview = document.getElementById('imagePreview');
-        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
-        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
-        const uploadMessage = document.getElementById('uploadMessage');
-        const uploadForm = document.getElementById('uploadProjectForm');
-
-        window.openUploadModal = function () {
-            if (!isAdminAuthenticated) {
-                window.openAdminModal();
-                return;
-            }
-            uploadModal.classList.remove('hidden');
-            uploadModal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            uploadMessage.classList.add('hidden');
-        };
-        window.closeUploadModal = function () {
-            uploadModal.classList.add('hidden');
-            uploadModal.classList.remove('flex');
-            document.body.style.overflow = '';
-        };
-        uploadModal.addEventListener('click', (e) => {
-            if (e.target === uploadModal) window.closeUploadModal();
-        });
-
+        window.openUploadModal = () => { if (!isAdminAuthenticated) return window.openAdminModal(); uploadModal.classList.remove('hidden'); uploadModal.classList.add('flex'); };
+        window.closeUploadModal = () => { uploadModal.classList.add('hidden'); uploadModal.classList.remove('flex'); };
         dropZone.addEventListener('click', () => fileInput.click());
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('border-terracotta', 'bg-beigeLight');
-        });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-terracotta', 'bg-beigeLight'));
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('border-terracotta', 'bg-beigeLight');
-            const file = e.dataTransfer.files[0];
-            if (file) compressAndPreviewImage(file);
-        });
         fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
-            if (file) compressAndPreviewImage(file);
-        });
-
-        function compressAndPreviewImage(file) {
-            if (!file.type.startsWith('image/')) {
-                showUploadMessage('يرجى اختيار ملف صورة صالح (JPG, PNG, WebP).', 'error');
-                return;
-            }
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
                     const maxDim = 1280;
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > maxDim || height > maxDim) {
-                        if (width > height) {
-                            height = Math.round((height * maxDim) / width);
-                            width = maxDim;
-                        } else {
-                            width = Math.round((width * maxDim) / height);
-                            height = maxDim;
-                        }
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    uploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                    imagePreview.src = uploadedImageDataUrl;
-                    imagePreviewContainer.classList.remove('hidden');
-                    uploadPlaceholder.classList.add('hidden');
-                    uploadMessage.classList.add('hidden');
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
+                    const c = document.createElement('canvas'); c.width = w; c.height = h;
+                    c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    uploadedImageDataUrl = c.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('imagePreview').src = uploadedImageDataUrl;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    document.getElementById('uploadPlaceholder').classList.add('hidden');
                 };
                 img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
-        }
+        });
+        window.clearUploadedImage = (e) => { e.stopPropagation(); uploadedImageDataUrl = ''; fileInput.value = ''; document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadPlaceholder').classList.remove('hidden'); };
 
-        window.clearUploadedImage = function (event) {
-            event.stopPropagation();
-            uploadedImageDataUrl = '';
-            fileInput.value = '';
-            imagePreview.src = '';
-            imagePreviewContainer.classList.add('hidden');
-            uploadPlaceholder.classList.remove('hidden');
-        };
-
-        function showUploadMessage(msg, type = 'success') {
-            uploadMessage.textContent = msg;
-            uploadMessage.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
-            if (type === 'error') {
-                uploadMessage.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
-            } else {
-                uploadMessage.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
-            }
-        }
-
-        uploadForm.addEventListener('submit', async (e) => {
+        document.getElementById('uploadProjectForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!db || !currentUser || !isAdminAuthenticated) {
-                showUploadMessage('يرجى تسجيل الدخول كمدير أولاً.', 'error');
-                return;
-            }
-            const imageUrlInput = document.getElementById('projectImageUrl').value.trim();
-            const finalImage = uploadedImageDataUrl || imageUrlInput;
-            if (!finalImage) {
-                showUploadMessage('يرجى رفع صورة من جهازك أو إدخال رابط صورة مباشر أولاً.', 'error');
-                return;
-            }
-
-            const submitBtn = document.getElementById('uploadSubmitBtn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'جاري الرفع على السحابة...';
-
-            const category = document.getElementById('newProjectCategory').value;
-            const categoryLabels = {
-                interiors: 'ديكور داخلي',
-                exteriors: 'واجهات خارجية',
-                plans: 'مساقط أفقية (CAD/BIM)'
-            };
+            const finalImage = uploadedImageDataUrl || document.getElementById('projectImageUrl').value.trim();
+            if (!finalImage) return showToast('يرجى اختيار صورة أو إدخال رابط.', 'error');
+            const cat = document.getElementById('newProjectCategory').value;
+            const labels = { interiors: 'ديكور داخلي', exteriors: 'واجهات خارجية', plans: 'مساقط أفقية (CAD/BIM)' };
             const desc = document.getElementById('newProjectDesc').value.trim();
-
-            try {
-                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'projects'), {
-                    title: document.getElementById('newProjectTitle').value.trim(),
-                    category,
-                    categoryLabel: categoryLabels[category] || 'تصميم معماري',
-                    dimensions: document.getElementById('newProjectDimensions').value.trim(),
-                    software: ["تصميم واقعي", "تنفيذ معماري"],
-                    colors: ["#F4F1E7", "#E8DCC5", "#563722", "#C88A55"],
-                    shortDesc: desc,
-                    fullDesc: desc,
-                    imageUrl: finalImage,
-                    createdAt: serverTimestamp(),
-                    createdAtMs: Date.now()
-                });
-                uploadForm.reset();
-                uploadedImageDataUrl = '';
-                imagePreviewContainer.classList.add('hidden');
-                uploadPlaceholder.classList.remove('hidden');
-                window.closeUploadModal();
-                showToast('تم نشر المشروع على السحابة وسيظهر الآن لجميع الزوار!');
-            } catch (err) {
-                console.error('Upload error:', err);
-                showUploadMessage('حدث خطأ أثناء الحفظ على السحابة. قد تكون الصورة كبيرة جداً.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'حفظ ونشر على السحابة';
-            }
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'projects'), {
+                title: document.getElementById('newProjectTitle').value.trim(), category: cat, categoryLabel: labels[cat],
+                dimensions: document.getElementById('newProjectDimensions').value.trim(), shortDesc: desc, fullDesc: desc,
+                imageUrl: finalImage, createdAt: serverTimestamp(), createdAtMs: Date.now()
+            });
+            e.target.reset(); uploadedImageDataUrl = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            window.closeUploadModal(); showToast('تم النشر على السحابة!');
         });
 
-        // Filter Buttons
-        filterBtns.forEach(btn => {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('active', 'bg-walnut', 'text-cream', 'border-walnut');
-                    b.classList.add('bg-cream', 'text-walnut', 'border-marbleBeige');
-                });
-                btn.classList.add('active', 'bg-walnut', 'text-cream', 'border-walnut');
-                btn.classList.remove('bg-cream', 'text-walnut', 'border-marbleBeige');
+                document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-5 py-2.5 rounded-sm text-sm font-semibold bg-cream text-walnut border border-marbleBeige');
+                btn.className = 'filter-btn active px-5 py-2.5 rounded-sm text-sm font-semibold bg-walnut text-cream border border-walnut';
                 renderProjects(btn.dataset.filter);
             });
         });
 
-        // Project Details Lightbox Modal
         function openModal(project) {
-            const swatches = (project.colors || ["#F4F1E7", "#E8DCC5", "#563722", "#C88A55"]).map(hex => `
-                <div class="flex items-center gap-2 bg-beigeLight/60 px-2.5 py-1.5 rounded-sm border border-marbleBeige/70">
-                    <span class="w-4 h-4 rounded-sm border border-walnut/20" style="background-color: ${hex};"></span>
-                    <span class="text-[11px] font-mono text-walnut" dir="ltr">${hex}</span>
-                </div>
-            `).join('');
-
-            const softwareHtml = (project.software || ["تصميم معماري"]).map(s => `
-                <span class="px-2.5 py-1 bg-beigeNeutral text-walnut text-xs font-semibold rounded-sm border border-marbleBeige">${s}</span>
-            `).join('');
-
-            const modalMediaHtml = project.imageUrl
-                ? `<img src="${project.imageUrl}" alt="${project.title}" class="w-full max-h-[65vh] object-contain bg-cream rounded-sm">`
-                : project.svg;
-
+            const media = project.imageUrl ? `<img src="${project.imageUrl}" class="w-full max-h-[65vh] object-contain bg-cream">` : project.svg;
             modalContent.innerHTML = `
-                <div class="md:col-span-6 bg-beigeLight/40 flex items-center justify-center p-4 md:p-6 border-b md:border-b-0 md:border-l border-marbleBeige">
-                    <div class="w-full rounded-sm overflow-hidden border border-marbleBeige shadow-sm">${modalMediaHtml}</div>
-                </div>
-                <div class="md:col-span-6 p-6 md:p-8 space-y-5">
-                    <div>
-                        <span class="text-xs font-bold text-terracotta">${project.categoryLabel}</span>
-                        <h3 class="text-2xl font-bold text-walnut mt-1">${project.title}</h3>
-                        <p class="text-xs text-oak font-semibold mt-1">${project.dimensions}</p>
-                    </div>
-                    <p class="text-sm text-walnut/85 font-tajawal leading-relaxed">${project.fullDesc || project.shortDesc}</p>
-                    <div>
-                        <h4 class="text-xs font-bold text-walnut mb-2">لوحة الألوان والخامات المستخدمة:</h4>
-                        <div class="flex flex-wrap gap-2">${swatches}</div>
-                    </div>
-                    <div>
-                        <h4 class="text-xs font-bold text-walnut mb-2">البرامج الهندسية:</h4>
-                        <div class="flex flex-wrap gap-2">${softwareHtml}</div>
-                    </div>
-                    <div class="pt-3">
-                        <a href="#contact" onclick="window.closeModal()" class="inline-flex w-full items-center justify-center gap-2 bg-walnut text-cream py-3 rounded-sm text-sm font-bold hover:bg-oak transition-colors">
-                            اطلب تصميماً مشابهاً
-                        </a>
-                    </div>
-                </div>
-            `;
+                <div class="md:col-span-6 bg-beigeLight/40 flex items-center justify-center p-4">${media}</div>
+                <div class="md:col-span-6 p-6 md:p-8 space-y-4">
+                    <span class="text-xs font-bold text-terracotta">${project.categoryLabel}</span>
+                    <h3 class="text-2xl font-bold text-walnut">${project.title}</h3>
+                    <p class="text-xs text-oak font-semibold">${project.dimensions}</p>
+                    <p class="text-sm text-walnut/85 font-tajawal">${project.fullDesc || project.shortDesc || ''}</p>
+                </div>`;
             modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
         }
+        window.closeModal = () => modal.classList.add('hidden');
+        document.getElementById('closeModalBtn').addEventListener('click', window.closeModal);
 
-        window.closeModal = function () {
-            if (!modal) return;
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-        };
-        if (closeModalBtn) closeModalBtn.addEventListener('click', window.closeModal);
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) window.closeModal();
-            });
-        }
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+        document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('formSuccess').classList.remove('hidden'); e.target.reset(); });
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        }
-
-        // Contact Form Feedback
-        const contactForm = document.getElementById('contactForm');
-        const formSuccess = document.getElementById('formSuccess');
-        if (contactForm && formSuccess) {
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                formSuccess.classList.remove('hidden');
-                contactForm.reset();
-                setTimeout(() => formSuccess.classList.add('hidden'), 6000);
-            });
-        }
-
-        // Scroll Fade-In Animation Observer
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
+        const observer = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), { threshold: 0.1 });
         document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 
-        // Boot
         initFirebase();
     </script>
 </body>
