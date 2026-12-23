@@ -549,8 +549,9 @@
                     : '';
                 const canEditCard = hasAdminAccess();
                 const changeImgBtnHtml = `
-                    <button type="button" onclick="window.handleChangeImageClick('${project.id}', event)" class="bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
-                        ${canEditCard ? 'تغيير الصورة' : '🔒 تغيير الصورة'}
+                    <button type="button" onclick="window.handleChangeImageClick('${project.id}', event)" class="inline-flex items-center gap-1 bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
+                        <span aria-hidden="true">${canEditCard ? '✎' : '🔒'}</span>
+                        <span>تغيير الصورة</span>
                     </button>
                     <input type="file" id="card-file-${project.id}" accept="image/png,image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">`;
                 card.innerHTML = `
@@ -612,12 +613,16 @@
 
         function hasAdminAccess() {
             const liveUser = auth?.currentUser || currentUser;
-            return Boolean(
+            const authorized = Boolean(
                 isAdminAuthenticated &&
                 liveUser &&
                 !liveUser.isAnonymous &&
                 isAuthorizedAdminEmail(liveUser.email)
             );
+            if (!authorized) {
+                isAdminAuthenticated = false;
+            }
+            return authorized;
         }
 
         window.handleChangeImageClick = (projectId, event) => {
