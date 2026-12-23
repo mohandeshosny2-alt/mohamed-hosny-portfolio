@@ -483,6 +483,9 @@
                         !user.isAnonymous &&
                         isAuthorizedAdminEmail(user.email)
                     );
+                    if (!isAdminAuthenticated) {
+                        currentUser = user?.isAnonymous ? user : null;
+                    }
                     updateAdminUI();
                     renderProjects(currentFilter);
                 });
@@ -516,12 +519,14 @@
             const navLabel = document.getElementById('adminNavLabel');
             const signedInView = document.getElementById('adminSignedInView');
             const loginForm = document.getElementById('adminLoginForm');
-            if (isAdminAuthenticated && currentUser) {
+            const authorized = hasAdminAccess();
+            if (authorized && currentUser) {
                 toolbar.classList.remove('hidden'); toolbar.classList.add('flex');
                 navLabel.textContent = 'حساب الإدارة';
                 signedInView.classList.remove('hidden'); loginForm.classList.add('hidden');
-                document.getElementById('adminUserEmail').textContent = currentUser.email || 'مدير الموقع';
+                document.getElementById('adminUserEmail').textContent = currentUser.email || ALLOWED_ADMIN_EMAIL;
             } else {
+                isAdminAuthenticated = false;
                 toolbar.classList.add('hidden'); toolbar.classList.remove('flex');
                 navLabel.textContent = 'لوحة الإدارة';
                 signedInView.classList.add('hidden'); loginForm.classList.remove('hidden');
@@ -570,36 +575,16 @@
             });
         }
 
-        window.handleChangeImageClick = (projectId, event) => {
-            event.stopPropagation();
-            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
-                showToast('سجّل الدخول بالبريد المعتمد أولاً لتغيير الصور.', 'error');
-                window.openAdminModal();
-                return;
-            }
-            const input = document.getElementById(`card-file-${projectId}`);
-            if (input) input.click();
-        };
+        function requireAdminAuth(message = 'سجّل الدخول بالبريد المعتمد أولاً.') {
+            if (hasAdminAccess()) return true;
+            isAdminAuthenticated = false;
+            updateAdminUI();
+            renderProjects(currentFilter);
+            showToast(message, 'error');
+            window.openAdminModal();
+            return false;
+        }
 
-        window.replaceCardImage = (projectId, event) => {
-            event.stopPropagation();
-            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
-                showToast('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.', 'error');
-                window.openAdminModal();
-                return;
-            }
-            const file = event.target.files[0];
-            if (!file) return;
-            processImageFile(file, 1000, (dataUrl, isPng) => {
-                const target = projects.find(p => p.id === projectId);
-                if (target) target.imageUrl = dataUrl;
-                const defTarget = defaultProjects.find(p => p.id === projectId);
-                if (defTarget) defTarget.imageUrl = dataUrl;
-                try { localStorage.setItem(`card_custom_img_${projectId}`, dataUrl); } catch (err) {}
-                renderProjects(currentFilter);
-                showToast(isPng ? 'تم تغيير صورة PNG (مع الحفاظ على الشفافية).' : 'تم تغيير صورة المشروع بنجاح.');
-            });
-        };
         window.handleAdminSignOut = async () => { await signOut(auth); await signInAnonymously(auth); showToast('تم تسجيل الخروج.'); window.closeAdminModal(); };
 
         // ربط نافذة لوحة الإدارة وتسجيل الدخول بالبريد الإلكتروني / Google
@@ -637,28 +622,14 @@
 
         window.handleChangeImageClick = (projectId, event) => {
             event.stopPropagation();
-            if (!hasAdminAccess()) {
-                isAdminAuthenticated = false;
-                updateAdminUI();
-                renderProjects(currentFilter);
-                showToast('سجّل الدخول بالبريد المعتمد أولاً لتغيير الصور.', 'error');
-                window.openAdminModal();
-                return;
-            }
+            if (!requireAdminAuth('سجّل الدخول بالبريد المعتمد أولاً لتغيير الصور.')) return;
             const input = document.getElementById(`card-file-${projectId}`);
             if (input) input.click();
         };
 
         window.replaceCardImage = (projectId, event) => {
             event.stopPropagation();
-            if (!hasAdminAccess()) {
-                isAdminAuthenticated = false;
-                updateAdminUI();
-                renderProjects(currentFilter);
-                showToast('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.', 'error');
-                window.openAdminModal();
-                return;
-            }
+            if (!requireAdminAuth('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.')) return;
             const file = event.target.files[0];
             if (!file) return;
             processImageFile(file, 1000, (dataUrl, isPng) => {
@@ -767,16 +738,20 @@
         }
 
         window.openUploadModal = () => {
-            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
-                showToast('سجّل الدخول بالبريد المعتمد أولاً لرفع الصور.', 'error');
-                return window.openAdminModal();
-            }
+            if (!requireAdminAuth('سجّل الدخول بالبريد المعتمد أولاً لرفع الصور.')) return;
             uploadModal.classList.remove('hidden');
             uploadModal.classList.add('flex');
         };
         window.closeUploadModal = () => { uploadModal.classList.add('hidden'); uploadModal.classList.remove('flex'); };
-        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('click', () => {
+            if (!requireAdminAuth('سجّل الدخول بالبريد المعتمد أولاً لاختيار الصور.')) return;
+            fileInput.click();
+        });
         fileInput.addEventListener('change', (e) => {
+            if (!requireAdminAuth('سجّل الدخول بالبريد المعتمد أولاً لرفع الصور.')) {
+                e.target.value = '';
+                return;
+            }
             const file = e.target.files[0];
             if (!file) return;
             processImageFile(file, 1280, (dataUrl, isPng) => {
@@ -791,10 +766,7 @@
 
         document.getElementById('uploadProjectForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
-                showToast('غير مصرح بالرفع. سجّل الدخول بحساب المدير أولاً.', 'error');
-                return window.openAdminModal();
-            }
+            if (!requireAdminAuth('غير مصرح بالرفع. سجّل الدخول بحساب المدير أولاً.')) return;
             const finalImage = uploadedImageDataUrl || document.getElementById('projectImageUrl').value.trim();
             if (!finalImage) return showToast('يرجى اختيار صورة أو إدخال رابط.', 'error');
             const cat = document.getElementById('newProjectCategory').value;
