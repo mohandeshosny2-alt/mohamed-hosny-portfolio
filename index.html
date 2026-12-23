@@ -537,6 +537,12 @@
                 const deleteBtnHtml = (isAdminAuthenticated && project.isCloud)
                     ? `<button type="button" onclick="window.requestDeleteProject('${project.id}', event)" class="absolute top-3 left-3 z-10 w-8 h-8 bg-red-700 text-cream rounded-sm flex items-center justify-center shadow-md">🗑</button>`
                     : '';
+                const changeImgBtnHtml = isAdminAuthenticated
+                    ? `<label onclick="event.stopPropagation()" class="cursor-pointer bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
+                            تغيير الصورة
+                            <input type="file" accept="image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">
+                       </label>`
+                    : '';
                 card.innerHTML = `
                     <div class="relative aspect-[10/7] overflow-hidden border-b border-marbleBeige/60 bg-beigeLight/40">
                         ${mediaHtml}${deleteBtnHtml}
@@ -550,10 +556,7 @@
                         <div class="flex items-center justify-between gap-2 mt-5 pt-4 border-t border-marbleBeige/50 text-xs">
                             <span class="text-oak font-semibold">${project.dimensions}</span>
                             <div class="flex items-center gap-2">
-                                <label onclick="event.stopPropagation()" class="cursor-pointer bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
-                                    تغيير الصورة
-                                    <input type="file" accept="image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">
-                                </label>
+                                ${changeImgBtnHtml}
                                 <span class="text-terracotta font-bold">التفاصيل ←</span>
                             </div>
                         </div>
@@ -564,6 +567,11 @@
 
         window.replaceCardImage = (projectId, event) => {
             event.stopPropagation();
+            if (!isAdminAuthenticated) {
+                showToast('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.', 'error');
+                window.openAdminModal();
+                return;
+            }
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
