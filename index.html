@@ -389,7 +389,8 @@
                 <div id="dropZone" class="border-2 border-dashed border-marbleBeige bg-beigeLight/40 rounded-sm p-6 text-center cursor-pointer">
                     <input type="file" id="projectImageFile" accept="image/jpeg,image/png,image/webp" class="hidden">
                     <div id="uploadPlaceholder">
-                        <p class="text-sm font-semibold text-walnut">اسحب الصورة هنا أو <span class="text-terracotta underline">اضغط للاختيار</span></p>
+                        <p class="text-sm font-semibold text-walnut">اسحب الصورة هنا (PNG / JPG / WEBP) أو <span class="text-terracotta underline">اضغط للاختيار</span></p>
+                        <p class="text-[11px] text-oak mt-1">يُحفظ PNG بشفافيته تلقائياً للمدير المعتمد فقط</p>
                     </div>
                     <div id="imagePreviewContainer" class="hidden">
                         <img id="imagePreview" src="" alt="معاينة" class="max-h-56 mx-auto rounded-sm">
@@ -537,12 +538,11 @@
                 const deleteBtnHtml = (isAdminAuthenticated && project.isCloud)
                     ? `<button type="button" onclick="window.requestDeleteProject('${project.id}', event)" class="absolute top-3 left-3 z-10 w-8 h-8 bg-red-700 text-cream rounded-sm flex items-center justify-center shadow-md">🗑</button>`
                     : '';
-                const changeImgBtnHtml = isAdminAuthenticated
-                    ? `<label onclick="event.stopPropagation()" class="cursor-pointer bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
-                            تغيير الصورة
-                            <input type="file" accept="image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">
-                       </label>`
-                    : '';
+                const changeImgBtnHtml = `
+                    <button type="button" onclick="window.handleChangeImageClick('${project.id}', event)" class="bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
+                        ${isAdminAuthenticated ? 'تغيير الصورة' : '🔒 تغيير الصورة'}
+                    </button>
+                    <input type="file" id="card-file-${project.id}" accept="image/png,image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">`;
                 card.innerHTML = `
                     <div class="relative aspect-[10/7] overflow-hidden border-b border-marbleBeige/60 bg-beigeLight/40">
                         ${mediaHtml}${deleteBtnHtml}
@@ -565,41 +565,121 @@
             });
         }
 
+        window.handleChangeImageClick = (projectId, event) => {
+            event.stopPropagation();
+            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
+                showToast('سجّل الدخول بالبريد المعتمد أولاً لتغيير الصور.', 'error');
+                window.openAdminModal();
+                return;
+            }
+            const input = document.getElementById(`card-file-${projectId}`);
+            if (input) input.click();
+        };
+
         window.replaceCardImage = (projectId, event) => {
             event.stopPropagation();
-            if (!isAdminAuthenticated) {
+            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
                 showToast('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.', 'error');
                 window.openAdminModal();
                 return;
             }
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxDim = 1000;
-                    let w = img.width, h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-                        else { w = Math.round(w * maxDim / h); h = maxDim; }
-                    }
-                    const c = document.createElement('canvas'); c.width = w; c.height = h;
-                    c.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const dataUrl = c.toDataURL('image/jpeg', 0.8);
-                    const target = projects.find(p => p.id === projectId);
-                    if (target) target.imageUrl = dataUrl;
-                    const defTarget = defaultProjects.find(p => p.id === projectId);
-                    if (defTarget) defTarget.imageUrl = dataUrl;
-                    try { localStorage.setItem(`card_custom_img_${projectId}`, dataUrl); } catch (err) {}
-                    renderProjects(currentFilter);
-                    showToast('تم تغيير صورة المشروع بنجاح.');
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+            processImageFile(file, 1000, (dataUrl, isPng) => {
+                const target = projects.find(p => p.id === projectId);
+                if (target) target.imageUrl = dataUrl;
+                const defTarget = defaultProjects.find(p => p.id === projectId);
+                if (defTarget) defTarget.imageUrl = dataUrl;
+                try { localStorage.setItem(`card_custom_img_${projectId}`, dataUrl); } catch (err) {}
+                renderProjects(currentFilter);
+                showToast(isPng ? 'تم تغيير صورة PNG (مع الحفاظ على الشفافية).' : 'تم تغيير صورة المشروع بنجاح.');
+            });
         };
         window.handleAdminSignOut = async () => { await signOut(auth); await signInAnonymously(auth); showToast('تم تسجيل الخروج.'); window.closeAdminModal(); };
+
+        // ربط نافذة لوحة الإدارة وتسجيل الدخول بالبريد الإلكتروني / Google
+        const adminModal = document.getElementById('adminModal');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminAuthError = document.getElementById('adminAuthError');
+        const ALLOWED_ADMIN_EMAIL = 'mohandeshosny2@gmail.com';
+
+        window.openAdminModal = () => {
+            if (!adminModal) return;
+            adminAuthError.classList.add('hidden');
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+        };
+
+        window.closeAdminModal = () => {
+            if (!adminModal) return;
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+        };
+
+        function isAuthorizedAdminEmail(email) {
+            return Boolean(email) && email.trim().toLowerCase() === ALLOWED_ADMIN_EMAIL.toLowerCase();
+        }
+
+        if (adminLoginForm) {
+            adminLoginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                adminAuthError.classList.add('hidden');
+                const email = document.getElementById('adminEmail').value.trim();
+                const password = document.getElementById('adminPassword').value;
+                const submitBtn = document.getElementById('adminLoginSubmit');
+
+                if (!isAuthorizedAdminEmail(email)) {
+                    adminAuthError.textContent = 'هذا البريد الإلكتروني غير مصرح له بإدارة الموقع.';
+                    adminAuthError.classList.remove('hidden');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    if (!isAuthorizedAdminEmail(cred.user?.email)) {
+                        await signOut(auth);
+                        await signInAnonymously(auth);
+                        adminAuthError.textContent = 'هذا الحساب غير مصرح له بالوصول للوحة الإدارة.';
+                        adminAuthError.classList.remove('hidden');
+                        return;
+                    }
+                    isAdminAuthenticated = true;
+                    updateAdminUI();
+                    renderProjects(currentFilter);
+                    showToast('تم تسجيل الدخول كمدير بنجاح.');
+                    window.closeAdminModal();
+                } catch (err) {
+                    adminAuthError.textContent = 'تعذر تسجيل الدخول. تأكد من البريد الإلكتروني وكلمة المرور.';
+                    adminAuthError.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        window.handleGoogleSignIn = async () => {
+            adminAuthError.classList.add('hidden');
+            try {
+                const provider = new GoogleAuthProvider();
+                const cred = await signInWithPopup(auth, provider);
+                if (!isAuthorizedAdminEmail(cred.user?.email)) {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    adminAuthError.textContent = 'حساب Google هذا غير مصرح له بإدارة الموقع.';
+                    adminAuthError.classList.remove('hidden');
+                    return;
+                }
+                isAdminAuthenticated = true;
+                updateAdminUI();
+                renderProjects(currentFilter);
+                showToast('تم تسجيل الدخول بحساب Google بنجاح.');
+                window.closeAdminModal();
+            } catch (err) {
+                adminAuthError.textContent = 'تعذر تسجيل الدخول عبر Google.';
+                adminAuthError.classList.remove('hidden');
+            }
+        };
 
         window.requestDeleteProject = (docId, event) => { event.stopPropagation(); pendingDeleteId = docId; document.getElementById('deleteConfirmModal').classList.remove('hidden'); document.getElementById('deleteConfirmModal').classList.add('flex'); };
         window.closeDeleteModal = () => { pendingDeleteId = null; document.getElementById('deleteConfirmModal').classList.add('hidden'); document.getElementById('deleteConfirmModal').classList.remove('flex'); };
@@ -612,47 +692,82 @@
         const uploadModal = document.getElementById('uploadModal');
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('projectImageFile');
-        window.openUploadModal = () => { if (!isAdminAuthenticated) return window.openAdminModal(); uploadModal.classList.remove('hidden'); uploadModal.classList.add('flex'); };
+
+        // مساعد لضغط الصور مع الحفاظ على شفافية PNG
+        function processImageFile(file, maxDim, callback) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const isPng = file.type === 'image/png';
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w;
+                    c.height = h;
+                    const ctx = c.getContext('2d');
+                    if (!isPng) {
+                        ctx.fillStyle = '#F4F1E7';
+                        ctx.fillRect(0, 0, w, h);
+                    }
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const dataUrl = isPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.8);
+                    callback(dataUrl, isPng);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.openUploadModal = () => {
+            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
+                showToast('سجّل الدخول بالبريد المعتمد أولاً لرفع الصور.', 'error');
+                return window.openAdminModal();
+            }
+            uploadModal.classList.remove('hidden');
+            uploadModal.classList.add('flex');
+        };
         window.closeUploadModal = () => { uploadModal.classList.add('hidden'); uploadModal.classList.remove('flex'); };
         dropZone.addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxDim = 1280;
-                    let w = img.width, h = img.height;
-                    if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
-                    const c = document.createElement('canvas'); c.width = w; c.height = h;
-                    c.getContext('2d').drawImage(img, 0, 0, w, h);
-                    uploadedImageDataUrl = c.toDataURL('image/jpeg', 0.78);
-                    document.getElementById('imagePreview').src = uploadedImageDataUrl;
-                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
-                    document.getElementById('uploadPlaceholder').classList.add('hidden');
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+            processImageFile(file, 1280, (dataUrl, isPng) => {
+                uploadedImageDataUrl = dataUrl;
+                document.getElementById('imagePreview').src = uploadedImageDataUrl;
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+                showToast(isPng ? 'تم تجهيز صورة PNG (مع الحفاظ على الشفافية).' : 'تم تجهيز الصورة بنجاح.');
+            });
         });
         window.clearUploadedImage = (e) => { e.stopPropagation(); uploadedImageDataUrl = ''; fileInput.value = ''; document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadPlaceholder').classList.remove('hidden'); };
 
         document.getElementById('uploadProjectForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!isAdminAuthenticated || !isAuthorizedAdminEmail(currentUser?.email)) {
+                showToast('غير مصرح بالرفع. سجّل الدخول بحساب المدير أولاً.', 'error');
+                return window.openAdminModal();
+            }
             const finalImage = uploadedImageDataUrl || document.getElementById('projectImageUrl').value.trim();
             if (!finalImage) return showToast('يرجى اختيار صورة أو إدخال رابط.', 'error');
             const cat = document.getElementById('newProjectCategory').value;
             const labels = { interiors: 'ديكور داخلي', exteriors: 'واجهات خارجية', plans: 'مساقط أفقية (CAD/BIM)' };
             const desc = document.getElementById('newProjectDesc').value.trim();
-            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'projects'), {
-                title: document.getElementById('newProjectTitle').value.trim(), category: cat, categoryLabel: labels[cat],
-                dimensions: document.getElementById('newProjectDimensions').value.trim(), shortDesc: desc, fullDesc: desc,
-                imageUrl: finalImage, createdAt: serverTimestamp(), createdAtMs: Date.now()
-            });
-            e.target.reset(); uploadedImageDataUrl = '';
-            document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadPlaceholder').classList.remove('hidden');
-            window.closeUploadModal(); showToast('تم النشر على السحابة!');
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'projects'), {
+                    title: document.getElementById('newProjectTitle').value.trim(), category: cat, categoryLabel: labels[cat],
+                    dimensions: document.getElementById('newProjectDimensions').value.trim(), shortDesc: desc, fullDesc: desc,
+                    imageUrl: finalImage, ownerEmail: currentUser.email, createdAt: serverTimestamp(), createdAtMs: Date.now()
+                });
+                e.target.reset(); uploadedImageDataUrl = '';
+                document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadPlaceholder').classList.remove('hidden');
+                window.closeUploadModal(); showToast('تم نشر العمل وصورته على السحابة!');
+            } catch (err) {
+                showToast('تعذر الحفظ على السحابة. تحقق من صلاحيات Firestore.', 'error');
+            }
         });
 
         document.querySelectorAll('.filter-btn').forEach(btn => {
