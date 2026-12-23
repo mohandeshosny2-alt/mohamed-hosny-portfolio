@@ -478,7 +478,11 @@
 
                 onAuthStateChanged(auth, (user) => {
                     currentUser = user;
-                    isAdminAuthenticated = Boolean(user && !user.isAnonymous);
+                    isAdminAuthenticated = Boolean(
+                        user &&
+                        !user.isAnonymous &&
+                        isAuthorizedAdminEmail(user.email)
+                    );
                     updateAdminUI();
                     renderProjects(currentFilter);
                 });
@@ -535,12 +539,13 @@
                 const mediaHtml = project.imageUrl
                     ? `<img src="${project.imageUrl}" alt="${project.title}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x420/E8DCC5/563722?text=Project';">`
                     : project.svg;
-                const deleteBtnHtml = (isAdminAuthenticated && project.isCloud)
+                const deleteBtnHtml = (hasAdminAccess() && project.isCloud)
                     ? `<button type="button" onclick="window.requestDeleteProject('${project.id}', event)" class="absolute top-3 left-3 z-10 w-8 h-8 bg-red-700 text-cream rounded-sm flex items-center justify-center shadow-md">🗑</button>`
                     : '';
+                const canEditCard = hasAdminAccess();
                 const changeImgBtnHtml = `
                     <button type="button" onclick="window.handleChangeImageClick('${project.id}', event)" class="bg-terracotta/15 hover:bg-terracotta text-walnut hover:text-cream border border-terracotta/40 px-2.5 py-1 rounded-sm font-bold transition-colors">
-                        ${isAdminAuthenticated ? 'تغيير الصورة' : '🔒 تغيير الصورة'}
+                        ${canEditCard ? 'تغيير الصورة' : '🔒 تغيير الصورة'}
                     </button>
                     <input type="file" id="card-file-${project.id}" accept="image/png,image/*" class="hidden" onchange="window.replaceCardImage('${project.id}', event)">`;
                 card.innerHTML = `
@@ -620,43 +625,82 @@
             return Boolean(email) && email.trim().toLowerCase() === ALLOWED_ADMIN_EMAIL.toLowerCase();
         }
 
-        if (adminLoginForm) {
-            adminLoginForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                adminAuthError.classList.add('hidden');
-                const email = document.getElementById('adminEmail').value.trim();
-                const password = document.getElementById('adminPassword').value;
-                const submitBtn = document.getElementById('adminLoginSubmit');
+        function hasAdminAccess() {
+            const liveUser = auth?.currentUser || currentUser;
+            return Boolean(
+                isAdminAuthenticated &&
+                liveUser &&
+                !liveUser.isAnonymous &&
+                isAuthorizedAdminEmail(liveUser.email)
+            );
+        }
 
-                if (!isAuthorizedAdminEmail(email)) {
-                    adminAuthError.textContent = 'هذا البريد الإلكتروني غير مصرح له بإدارة الموقع.';
+        window.handleChangeImageClick = (projectId, event) => {
+            event.stopPropagation();
+            if (!hasAdminAccess()) {
+                isAdminAuthenticated = false;
+                updateAdminUI();
+                renderProjects(currentFilter);
+                showToast('سجّل الدخول بالبريد المعتمد أولاً لتغيير الصور.', 'error');
+                window.openAdminModal();
+                return;
+            }
+            const input = document.getElementById(`card-file-${projectId}`);
+            if (input) input.click();
+        };
+
+        window.replaceCardImage = (projectId, event) => {
+            event.stopPropagation();
+            if (!hasAdminAccess()) {
+                isAdminAuthenticated = false;
+                updateAdminUI();
+                renderProjects(currentFilter);
+                showToast('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.', 'error');
+                window.openAdminModal();
+                return;
+            }
+            const file = event.target.files[0];
+            if (!file) return;
+            processImageFile(file, 1000, (dataUrl, isPng) => {
+                const target = projects.find(p => p.id === projectId);
+                if (target) target.imageUrl = dataUrl;
+                const defTarget = defaultProjects.find(p => p.id === projectId);
+                if (defTarget) defTarget.imageUrl = dataUrl;
+                try { localStorage.setItem(`card_custom_img_${projectId}`, dataUrl); } catch (err) {}
+                renderProjects(currentFilter);
+                showToast(isPng ? 'تم تغيير صورة PNG (مع الحفاظ على الشفافية).' : 'تم تغيير صورة المشروع بنجاح.');
+            });
+        };
+
+        adminLoginForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            adminAuthError.classList.add('hidden');
+            const email = document.getElementById('adminEmail')?.value.trim() || '';
+            const password = document.getElementById('adminPassword')?.value || '';
+            if (!isAuthorizedAdminEmail(email)) {
+                adminAuthError.textContent = 'هذا البريد الإلكتروني غير مصرح له بإدارة الموقع.';
+                adminAuthError.classList.remove('hidden');
+                return;
+            }
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                if (!isAuthorizedAdminEmail(cred.user?.email)) {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                    adminAuthError.textContent = 'الحساب غير مصرح له.';
                     adminAuthError.classList.remove('hidden');
                     return;
                 }
-
-                submitBtn.disabled = true;
-                try {
-                    const cred = await signInWithEmailAndPassword(auth, email, password);
-                    if (!isAuthorizedAdminEmail(cred.user?.email)) {
-                        await signOut(auth);
-                        await signInAnonymously(auth);
-                        adminAuthError.textContent = 'هذا الحساب غير مصرح له بالوصول للوحة الإدارة.';
-                        adminAuthError.classList.remove('hidden');
-                        return;
-                    }
-                    isAdminAuthenticated = true;
-                    updateAdminUI();
-                    renderProjects(currentFilter);
-                    showToast('تم تسجيل الدخول كمدير بنجاح.');
-                    window.closeAdminModal();
-                } catch (err) {
-                    adminAuthError.textContent = 'تعذر تسجيل الدخول. تأكد من البريد الإلكتروني وكلمة المرور.';
-                    adminAuthError.classList.remove('hidden');
-                } finally {
-                    submitBtn.disabled = false;
-                }
-            });
-        }
+                isAdminAuthenticated = true;
+                updateAdminUI();
+                renderProjects(currentFilter);
+                showToast('تم تسجيل الدخول بنجاح.');
+                window.closeAdminModal();
+            } catch (err) {
+                adminAuthError.textContent = 'بيانات الدخول غير صحيحة.';
+                adminAuthError.classList.remove('hidden');
+            }
+        });
 
         window.handleGoogleSignIn = async () => {
             adminAuthError.classList.add('hidden');
