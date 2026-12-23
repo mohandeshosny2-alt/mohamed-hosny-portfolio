@@ -715,28 +715,32 @@
 
         // مساعد لضغط الصور مع الحفاظ على شفافية PNG
         function processImageFile(file, maxDim, callback) {
+            if (!requireAdminAuth('يجب تسجيل الدخول بالبريد المعتمد أولاً لمعالجة أو رفع الصور.')) {
+                return;
+            }
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const isPng = file.type === 'image/png';
-                const img = new Image();
-                img.onload = () => {
-                    let w = img.width, h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-                        else { w = Math.round(w * maxDim / h); h = maxDim; }
-                    }
-                    const c = document.createElement('canvas');
-                    c.width = w;
-                    c.height = h;
-                    const ctx = c.getContext('2d');
-                    if (!isPng) {
-                        ctx.fillStyle = '#F4F1E7';
-                        ctx.fillRect(0, 0, w, h);
-                    }
-                    ctx.drawImage(img, 0, 0, w, h);
-                    const dataUrl = isPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.8);
-                    callback(dataUrl, isPng);
-                };
+        window.replaceCardImage = (projectId, event) => {
+            event.stopPropagation();
+            const input = event.target;
+            if (!requireAdminAuth('يجب تسجيل الدخول كمدير أولاً لتغيير الصور.')) {
+                if (input) input.value = '';
+                return;
+            }
+            const file = input?.files?.[0];
+            if (!file) return;
+            processImageFile(file, 1000, (dataUrl, isPng) => {
+                if (!requireAdminAuth('انتهت صلاحية الجلسة، سجّل الدخول بالبريد المعتمد.')) return;
+                const target = projects.find(p => p.id === projectId);
+                if (target) target.imageUrl = dataUrl;
+                const defTarget = defaultProjects.find(p => p.id === projectId);
+                if (defTarget) defTarget.imageUrl = dataUrl;
+                try { localStorage.setItem(`card_custom_img_${projectId}`, dataUrl); } catch (err) {}
+                renderProjects(currentFilter);
+                showToast(isPng ? 'تم تغيير صورة PNG (مع الحفاظ على الشفافية).' : 'تم تغيير صورة المشروع بنجاح.');
+            });
+            if (input) input.value = '';
+        };
                 img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
