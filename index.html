@@ -259,23 +259,23 @@
         const defaultProjects = [
             {
                 id: 'sample-1',
-                title: 'فيلا سكنية طابقين (150 م²)',
+                title: 'فيلا سكنية دورين',
                 category: 'plans',
                 categoryLabel: 'مساقط أفقية',
-                dimensions: '10 × 15 متر | طابقان',
+                dimensions: 'طابقان',
                 desc: 'توزيع إنشائي متوازن للفراغات والتهوية.',
                 imageUrl: FIXED_PROJECT_IMAGES['sample-1'] || '',
-                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#F4F1E7]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#F4F1E7"/><g stroke="#D9C9B3" stroke-width="0.5"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M40 0v280M80 0v280M120 0v280M160 0v280M200 0v280M240 0v280M280 0v280M320 0v280M360 0v280"/></g><rect x="60" y="40" width="280" height="190" fill="#E8DCC5" fill-opacity="0.35" stroke="#563722" stroke-width="6"/><text x="200" y="145" font-family="Cairo" font-size="14" fill="#563722" text-anchor="middle" font-weight="bold">مسقط أفقي 150 م²</text></svg>`
+                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#F4F1E7]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#F4F1E7"/><g stroke="#D9C9B3" stroke-width="0.5"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M40 0v280M80 0v280M120 0v280M160 0v280M200 0v280M240 0v280M280 0v280M320 0v280M360 0v280"/></g><rect x="60" y="40" width="280" height="190" fill="#E8DCC5" fill-opacity="0.35" stroke="#563722" stroke-width="6"/><text x="200" y="145" font-family="Cairo" font-size="14" fill="#563722" text-anchor="middle" font-weight="bold">مسقط أفقي — فيلا دورين</text></svg>`
             },
             {
                 id: 'sample-2',
-                title: 'واجهة ناصية كلاسيكية-معاصرة',
+                title: 'منظور خارجي كلاسيكي-معاصر',
                 category: 'exteriors',
                 categoryLabel: 'واجهات خارجية',
                 dimensions: 'واجهتان',
                 desc: 'رخام بيج مع كاسرات شمس خشبية.',
                 imageUrl: FIXED_PROJECT_IMAGES['sample-2'] || '',
-                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E8DCC5]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#E8DCC5"/><polygon points="80,230 220,250 220,70 80,90" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/><polygon points="220,250 330,225 330,85 220,70" fill="#D9C9B3" stroke="#563722" stroke-width="1.5"/><text x="205" y="160" font-family="Cairo" font-size="13" fill="#563722" text-anchor="middle" font-weight="bold">واجهة ناصية</text></svg>`
+                svg: `<svg viewBox="0 0 400 280" class="w-full h-full bg-[#E8DCC5]" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="280" fill="#E8DCC5"/><polygon points="80,230 220,250 220,70 80,90" fill="#F4F1E7" stroke="#563722" stroke-width="1.5"/><polygon points="220,250 330,225 330,85 220,70" fill="#D9C9B3" stroke="#563722" stroke-width="1.5"/><text x="205" y="160" font-family="Cairo" font-size="13" fill="#563722" text-anchor="middle" font-weight="bold">منظور خارجي</text></svg>`
             },
             {
                 id: 'sample-3',
@@ -326,9 +326,10 @@
             const list = activeFilter === 'all' ? projects : projects.filter(p => p.category === activeFilter);
             grid.innerHTML = list.map(p => `
                 <article onclick="openProject('${p.id}')" class="bg-cream border border-marbleBeige rounded-sm overflow-hidden shadow-sm hover:shadow-lg cursor-pointer transition-all">
-                    <div class="aspect-[4/3] bg-beigeLight/50 flex items-center justify-center overflow-hidden">
+                    <div class="aspect-[4/3] bg-beigeLight/50 flex items-center justify-center overflow-hidden relative">
                         ${p.imageUrl
-                            ? `<img src="${p.imageUrl}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                            ? `<img src="${p.imageUrl}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.remove(); const fb=this.parentElement.querySelector('.svg-fallback'); if(fb) fb.classList.remove('hidden');">
+                               <div class="svg-fallback hidden w-full h-full">${p.svg || ''}</div>`
                             : (p.svg || '')
                         }
                     </div>
