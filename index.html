@@ -78,6 +78,9 @@
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleLang()" id="langBtn" class="bg-beigeLight text-walnut border border-marbleBeige px-3 py-2 rounded-sm text-xs font-bold hover:bg-marbleBeige/50 transition-colors">
+                    EN
+                </button>
                 <button type="button" onclick="openAdminModal()" id="adminBtn" class="bg-cream text-walnut border border-marbleBeige px-3 py-2 rounded-sm text-xs font-bold hover:bg-beigeLight transition-colors">
                     حساب الإدارة
                 </button>
@@ -293,6 +296,43 @@
         let activeFilter = 'all';
         let uploadedDataUrl = '';
         let currentAdminEmail = '';
+        let currentLang = 'ar';
+
+        const UI_TEXT = {
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                btn: 'EN',
+                title: 'م. محمد محمد حسني | مهندس معماري واستشاري تصميم',
+                admin: 'حساب الإدارة',
+                adminActive: 'مدير مفعل',
+                addWork: '+ إضافة عمل'
+            },
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                btn: 'عربي',
+                title: 'Eng. Mohamed Mohamed Hosny | Architect & Design Consultant',
+                admin: 'Admin',
+                adminActive: 'Admin Active',
+                addWork: '+ Add Work'
+            }
+        };
+
+        function applyLang() {
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+            document.documentElement.dir = t.dir;
+            document.documentElement.lang = t.lang;
+            document.title = t.title;
+            const langBtn = document.getElementById('langBtn');
+            if (langBtn) langBtn.textContent = t.btn;
+            updateAdminUi();
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            applyLang();
+        }
 
         function isAuthorizedAdmin(email) {
             if (!email) return false;
@@ -311,12 +351,13 @@
 
         function updateAdminUi() {
             const btn = document.getElementById('adminBtn');
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
             if (!btn) return;
             if (isAuthorizedAdmin(currentAdminEmail)) {
-                btn.textContent = 'مدير مفعل';
+                btn.textContent = t.adminActive;
                 btn.className = 'bg-walnut text-cream border border-walnut px-3 py-2 rounded-sm text-xs font-bold';
             } else {
-                btn.textContent = 'حساب الإدارة';
+                btn.textContent = t.admin;
                 btn.className = 'bg-cream text-walnut border border-marbleBeige px-3 py-2 rounded-sm text-xs font-bold hover:bg-beigeLight transition-colors';
             }
         }
@@ -462,6 +503,7 @@
         } catch {}
 
         updateAdminUi();
+        applyLang();
         render();
     </script>
 </body>
